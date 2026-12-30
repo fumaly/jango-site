@@ -1,0 +1,6 @@
+node_modules
+dist
+.jango
+src/styles/generated.css
+*.log
+.DS_Store

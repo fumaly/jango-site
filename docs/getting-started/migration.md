@@ -1,0 +1,142 @@
+# Migration guides
+
+Each section covers one release. The sections are ordered from oldest to newest.
+
+## Migration from v0.1.0 to v0.2.0
+
+v0.2.0 is additive for applications that used the v0.1.0 API. The package stays
+`jango-web`, the CLI stays `jango`, and the directory conventions under
+`src/pages/` are unchanged.
+
+## Upgrade
+
+```bash
+pnpm add jango-web@0.2.0
+# or
+npm install jango-web@0.2.0
+```
+
+`jango upgrade --dry-run` shows the package.json change before writing it; run
+`jango upgrade` to apply and install it.
+
+## What keeps working
+
+- Root imports such as `import { component, state } from 'jango-web'`
+- Plain function components and `component()` wrappers
+- Static, nested and dynamic routes (`[slug].tsx`)
+- `renderToString`, `mount`, `hydrate`, the CLI commands and `jango.config.ts`
+- API routes under `src/pages/api/` using standard `Request`/`Response`
+
+## New public entry points
+
+The v0.2.0 package adds subpath exports. Importing from the root still works,
+but the narrower entry points make browser/server boundaries explicit:
+
+| Import              | Contents                                                |
+| ------------------- | ------------------------------------------------------- |
+| `jango-web`         | components, reactivity, lifecycle, context, head, forms |
+| `jango-web/router`  | `Form`, `Link`, `navigate`, `useLoaderData`, actions    |
+| `jango-web/client`  | `mount`, `render`, `hydrate`, `unmount`                 |
+| `jango-web/server`  | request context, cookies, sessions, middleware, SSR     |
+| `jango-web/actions` | `invokeServerAction` for generated stubs                |
+
+## New conventions
+
+- `layout.tsx`, `loading.tsx`, `error.tsx` and `not-found.tsx` are recognized
+  inside `src/pages/`.
+- Catch-all routes use `[...path].tsx`; optional catch-all uses `[[...path]].tsx`.
+- Route groups use `(name)/` directories and do not appear in URLs.
+- Page and layout modules may export `loader`; pages may export `action`.
+- Modules with `"use server"` under `src/actions/` become server actions.
+- `jango.config.ts` accepts `data.staleTime`, `security.csp`,
+  `security.allowNoOrigin` and a `plugins` array.
+
+## Behavior changes
+
+- Client navigation now transfers route and loader data; layouts are preserved
+  across navigation.
+- Provider values that change now replace their subtree so consumers read the
+  new value.
+- `renderToString` runs the document/head pipeline when rendering a full page.
+- Streaming (`renderToStream`) emits the shell and async boundaries, not
+  progressively hydrating streamed subtrees. See
+  [SSR and hydration](../concepts/ssr-and-hydration.md#streaming-contract).
+
+## Known limitations carried forward
+
+HMR still performs a full page reload, `dangerouslySetInnerHTML` is still not
+supported, and there is no React-style server component or edge runtime target.
+
+## Migration from v0.2.0 to v0.3.0
+
+v0.3.0 is a compatibility release: the framework API is unchanged. Applications keep importing the
+same subpaths, using the same route conventions and the same `jango.config.ts`.
+
+### Upgrade
+
+```bash
+pnpm add jango-web@0.3.0
+# or
+npm install jango-web@0.3.0
+```
+
+### Project scaffolding
+
+```bash
+npx jango-web create my-app
+```
+
+`jango create` ships with the framework package and offers four templates (`minimal`, `dashboard`,
+`blog`, `forms`). See [create](./create.md).
+
+### Behaviour changes worth knowing
+
+- **`notFound()`** is available from `jango-web/router` and from `jango-web`. Throwing it from
+  a loader or action renders the not-found boundary with a 404 status instead of the error
+  boundary. Existing error handling is unchanged.
+- **`onUpdate()`** now runs exactly once after the next re-render of the component, and never
+  during server rendering. If you relied on it running during SSR (unsupported), move that work to
+  `onMount()` or an effect.
+- **`computed()`** releases dependencies it no longer reads. Values that previously stayed
+  subscribed to unrelated signals stop recomputing; observable behavior is the same except for
+  fewer recomputations.
+- **Concurrent SSR** is reference counted, so overlapping async renders no longer disable each
+  other's SSR mode. No API change.
+- **`jango create`** gained `--template` and `--dir`, and installs dependencies only with
+  `--install` (unchanged). Its output text now reports the template and the package manager.
+- **Template layout**: the generated project now contains `src/pages/index.tsx`, `src/pages/about.tsx`,
+  `src/components/Counter.tsx`, `src/app.css` and `public/favicon.svg`. The previous template's
+  `src/pages/api/hello.ts` example route is not included in `minimal`; add API routes under
+  `src/pages/api/` as documented.
+
+### Breaking changes
+
+None to the runtime or public exports. The only user-visible break is the generated project layout
+described above, which only affects projects created from the template (existing projects are not
+modified).
+
+## Migration from v0.3.0 to v0.4.0
+
+v0.4.0 renames the framework to Jango. Runtime behavior does not change.
+
+### Package and CLI
+
+- The npm package `@fumaly/exo` becomes `jango-web`: `npm install jango-web`.
+- `npx @fumaly/exo` becomes `npx jango-web`.
+- The `exo` command becomes `jango`. Scripts such as `"dev": "exo dev"` become `"dev": "jango dev"`.
+- The standalone generator is `create-jango-app` (`npx create-jango-app my-app`). It is also available as `jango create`.
+
+### Files and configuration
+
+- Rename `exo.config.ts` to `jango.config.ts`.
+- The CSRF cookie is `jango_csrf`, the header is `x-jango-csrf` and the form field is `__jango_csrf`.
+- Internal endpoints are `/_jango/data` and `/_jango/actions`.
+- Environment variables use the `JANGO_` prefix: `JANGO_PORT`, `JANGO_HOST`, `JANGO_DEBUG` and `JANGO_TEMPLATES_DIR`.
+
+### Imports and types
+
+- `@fumaly/exo`, `@fumaly/exo/router`, `@fumaly/exo/server` and `@fumaly/exo/client` become `jango-web`, `jango-web/router`, `jango-web/server` and `jango-web/client`.
+- `jsxImportSource: "@fumaly/exo"` becomes `"jango-web"`.
+- Public types named `Exo*` are now `Jango*`, for example `ExoComponent` becomes `JangoComponent`.
+
+There is no codemod. Searching the project for `@fumaly/exo`, `exo.config`, `exo_csrf`, `x-exo-` and `Exo` finds every occurrence.

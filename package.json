@@ -1,0 +1,29 @@
+{
+  "name": "jango-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Jango website, built with Jango itself.",
+  "scripts": {
+    "css": "tailwindcss -i src/styles/tw.css -o src/styles/generated.css",
+    "css:watch": "tailwindcss -i src/styles/tw.css -o src/styles/generated.css --watch",
+    "predev": "npm run css",
+    "dev": "jango dev",
+    "prebuild": "npm run css",
+    "build": "jango build",
+    "start": "jango start",
+    "routes": "jango routes",
+    "check": "jango check",
+    "docs": "node scripts/build-docs.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "jango-web": "^0.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.17",
+    "@types/node": "^22.20.8",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5.9.3"
+  }
+}
