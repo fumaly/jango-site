@@ -1,5 +1,6 @@
 node_modules
 dist
+.vercel
 .jango
 src/styles/generated.css
 *.log
