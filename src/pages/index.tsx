@@ -80,7 +80,8 @@ export default function Home() {
       />
 
       {/* Features */}
-      <section class="container relative md:px-0 px-5 pt-24">
+      <section class="mx-auto w-full max-w-[1280px] px-5 md:px-10 relative pt-24">
+        <div class="absolute inset-0 section-grid pointer-events-none" />
         <div class="max-w-[1200px]">
           <SectionSubheading>Everything included</SectionSubheading>
           <ScrollReveal
@@ -101,7 +102,7 @@ export default function Home() {
               className="bg-bg"
             >
               <div class="p-8 h-full">
-                <div class="font-mono text-xs opacity-40 mb-6">
+                <div class="font-mono text-xs text-[#dc1f3a] opacity-70 mb-6">
                   {String(index + 1).padStart(2, '0')}
                 </div>
                 <h3 class="text-lg font-semibold mb-3">{feature.title}</h3>
@@ -115,7 +116,7 @@ export default function Home() {
       </section>
 
       {/* Code */}
-      <section class="container relative md:px-0 px-5 pt-32 pb-8">
+      <section class="mx-auto w-full max-w-[1280px] px-5 md:px-10 relative pt-32 pb-8">
         <div class="grid grid-rows-[auto] lg:grid-cols-[52%_8%_40%] grid-cols-[100%_100%] md:gap-0 gap-16">
           <BlurIn distance={250} delay={0.1}>
             <StaticCodeEditor />
@@ -147,9 +148,9 @@ export default function Home() {
       </section>
 
       {/* Stats */}
-      <section class="container relative md:px-0 px-5 pt-24 pb-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 rounded-[24px] border border-white/10 divide-x divide-y lg:divide-y-0 divide-white/10 overflow-hidden max-w-[1200px]">
-          <div class="p-8 lg:p-10">
+      <section class="mx-auto w-full max-w-[1280px] px-5 md:px-10 relative pt-24 pb-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 rounded-[24px] border border-white/10 overflow-hidden max-w-[1200px]">
+          <div class="bg-bg p-8 lg:p-10">
             <div class="text-4xl lg:text-5xl font-medium">
               <BlurIn>v0.4.0</BlurIn>
             </div>
@@ -157,7 +158,7 @@ export default function Home() {
               Latest release
             </div>
           </div>
-          <div class="p-8 lg:p-10">
+          <div class="bg-bg p-8 lg:p-10">
             <div class="text-4xl lg:text-5xl font-medium">
               <CountUp to={1} duration={1.2} />
             </div>
@@ -165,7 +166,7 @@ export default function Home() {
               Runtime dependencies
             </div>
           </div>
-          <div class="p-8 lg:p-10">
+          <div class="bg-bg p-8 lg:p-10">
             <div class="text-4xl lg:text-5xl font-medium">
               <CountUp to={93} duration={1.2} />%
             </div>
@@ -173,7 +174,7 @@ export default function Home() {
               TypeScript
             </div>
           </div>
-          <div class="p-8 lg:p-10">
+          <div class="bg-bg p-8 lg:p-10">
             <div class="text-4xl lg:text-5xl font-medium">
               <CountUp to={422} duration={1.2} separator="," />
             </div>
@@ -185,7 +186,7 @@ export default function Home() {
       </section>
 
       {/* Start */}
-      <section class="container relative md:px-0 px-5 pt-24 pb-8">
+      <section class="mx-auto w-full max-w-[1280px] px-5 md:px-10 relative pt-24 pb-8">
         <div class="max-w-[1200px]">
           <SectionSubheading>Start a project</SectionSubheading>
           <ScrollReveal

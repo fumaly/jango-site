@@ -48,7 +48,7 @@ export function PrimaryButton({
   size = 'medium',
   disabled = false,
   inline = true,
-  radius = '20px',
+  radius = '999px',
   'aria-label': ariaLabel,
 }: ButtonProps) {
   const classes = `btn bg-white rounded text-black font-bold hover:cursor-pointer
@@ -116,7 +116,7 @@ export function SecondaryButton({
       <a
         href={href}
         class={`btn bg-[#1e1c1c] rounded text-white font-bold
-          pt-5 pb-5 pl-5 pr-5 rounded-[20px] inset-0 overflow-hidden relative
+          pt-5 pb-5 pl-5 pr-5 rounded-full inset-0 overflow-hidden relative
           hover:scale-[0.98] transition-transform duration-100
           active:scale-[0.95] sm:text-base text-[0.95rem]
          ${className}`}
@@ -150,7 +150,7 @@ export function TransparentButton({
             size === 'medium'
               ? 'pt-5 pb-5 pl-5 pr-5 sm:text-base text-[0.95rem] '
               : 'pt-4 pb-4 pl-4 pr-4 sm:text-[15px] text-[0.90rem]'
-          } rounded-[20px] inset-0 overflow-hidden relative
+          } rounded-full inset-0 overflow-hidden relative
           hover:scale-[0.98] transition-transform duration-100
           active:scale-[0.95] sm:text-base text-[0.95rem]
          ${className}`;

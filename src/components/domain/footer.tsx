@@ -27,7 +27,7 @@ export function Footer({ className = '' }: { className?: string }) {
   return (
     <footer class={`sm:p-10 p-5 relative overflow-hidden ${className}`} id="footer">
       <div class="absolute inset-0 z-0 top-[30%] bottom-[-200px] left-0 right-0 pointer-events-none">
-        <div class="bg-gradient-to-r from-[#ea2845] via-[#780f20] to-[#050303] absolute inset-0 z-0 top-0 bottom-0 left-0 right-0 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#dc1f3a] via-[#8a2222] to-[#050303] absolute inset-0 z-0 top-0 bottom-0 left-0 right-0 overflow-hidden">
           <Aurora />
           <NoiseOverlay />
           <div class="bg-gradient-to-t from-transparent from-0% via-transparent via-60% to-[var(--color-bg)] to-100% absolute inset-0 z-0 t-0 b-0 r-0 l-0" />
@@ -41,7 +41,7 @@ export function Footer({ className = '' }: { className?: string }) {
         <div class="grid xl:grid-cols-[30%_70%] md:grid-cols-[50%_50%] grid-cols-1 relative z-10 border-t border-[#262626]">
           <section
             id="get-started"
-            class="md:py-20 lg:py-30 sm:py-30 sm:px-20 md:px-8 lg:px-20 px-8 py-12 border-r border-[#262626] w-full flex flex-col relative md:align-self-center lg:align-self-start"
+            class="md:py-20 lg:py-30 sm:py-30 sm:px-20 md:px-8 lg:px-20 px-5 py-12 border-r border-[#262626] w-full flex flex-col relative md:align-self-center lg:align-self-start"
           >
             <div class="absolute inset-0 left-0 right-0 top-0 bottom-0 z-0 overflow-hidden md:rounded-bl-[32px]">
               <LineWaves speed={0.1} />
@@ -68,7 +68,7 @@ export function Footer({ className = '' }: { className?: string }) {
               </div>
             </div>
           </section>
-          <div class="sm:px-20 md:px-10 lg:px-20 px-8 flex flex-col justify-between sm:py-12 md:border-none border-t border-[#262626] py-8 px-8">
+          <div class="sm:px-20 md:px-10 lg:px-20 flex flex-col justify-between sm:py-12 md:border-none border-t border-[#262626] py-8 px-5">
             <div class="grid xl:grid-cols-4 grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-4xl text-sm sm:pt-20 lg:pt-20 md:pt-10 sm:pb-30 pt-6 pb-6">
               <div>
                 <span class="font-mono uppercase text-[#9B9A9A] text-xs mb-6 block">

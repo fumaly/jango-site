@@ -370,15 +370,15 @@ function hexToRgb(hex: string): [number, number, number] {
 
 function initAurora(el: HTMLElement) {
   const stops = el.dataset.stops ?? 'default';
-  const glow = el.dataset.glow ?? '#e0234e';
+  const glow = el.dataset.glow ?? '#dc1f3a';
   const amplitude = Number(el.dataset.amplitude ?? 1);
   const blend = Number(el.dataset.blend ?? 0.5);
 
   const start = () => {
     const isDesktop = window.innerWidth > 1024;
     const defaultA: [string, string, string] = isDesktop
-      ? ['#780f20', '#050303', '#5a0b18']
-      : ['#780f20', '#510712', '#5a0b18'];
+      ? ['#8a2222', '#050303', '#5f1313']
+      : ['#8a2222', '#541010', '#5f1313'];
     const stopsB =
       stops === 'gray'
         ? isDesktop

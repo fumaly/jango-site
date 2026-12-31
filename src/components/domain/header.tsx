@@ -69,13 +69,13 @@ export function Header({
       >
         {background && variant !== 'menu' ? (
           <>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#050303] via-[#780f20] to-[#050303]" />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050303] via-[#8a2222] to-[#050303]" />
             <Aurora />
             <NoiseOverlay />
           </>
         ) : null}
 
-        <div class="container relative z-10 transition-opacity duration-500 2xl:px-0 md:px-8 px-6">
+        <div class="mx-auto w-full max-w-[1280px] px-5 md:px-10 relative z-10 transition-opacity duration-500">
           <BlurIn delay={0.1}>
             <div class="sm:rounded-[32px] rounded-[16px] xl:mt-16 lg:mt-10 mt-7 relative overflow-hidden">
               <SpotlightCard>
@@ -91,7 +91,10 @@ export function Header({
 
                   <nav class="lg:flex hidden justify-center font-medium text-base flex-1">
                     {menuItems.map((item) => (
-                      <div key={item.id} class="px-5 menu-item">
+                      <div key={item.id} class="px-5 menu-item relative">
+                        {activeId === item.id ? (
+                          <div class="absolute left-1/2 -translate-x-1/2 bottom-[-7px] h-1 w-1 rounded-full bg-[#dc1f3a]" />
+                        ) : null}
                         <SmartLink
                           href={item.href}
                           class={`text-white duration-300 hover:opacity-100 ${
@@ -177,17 +180,17 @@ export function Header({
                 shrink
                   ? 'lg:text-[5.5rem] lg:leading-[0.98] text-5xl md:text-7xl leading-[1.05]'
                   : 'lg:text-[4rem] lg:leading-[1.15] text-4xl md:text-5xl leading-[1]'
-              } font-medium max-w-5xl self-start text-left px-4 sm:px-0
-            `}
+              } font-medium max-w-5xl self-start text-left`
+              }
               >
                 <WordByWord>{heading}</WordByWord>
               </h1>
               <BlurIn delay={0.35}>
-                <p class="mt-6 sm:text-sm text-[0.8rem] font-light font-mono opacity-80 max-w-xl sm:leading-[24px] leading-[22px] text-left lg:px-0 px-8">
+                <p class="mt-6 sm:text-sm text-[0.8rem] font-light font-mono opacity-80 max-w-xl sm:leading-[24px] leading-[22px] text-left">
                   {subheading}
                 </p>
               </BlurIn>
-              <div class={`${shrink ? 'mt-12 2xl:mt-10' : 'mt-10'} flex gap-5 flex-wrap lg:px-0 px-4 sm:px-0`}>
+              <div class={`${shrink ? 'mt-12 2xl:mt-10' : 'mt-10'} flex gap-5 flex-wrap`}>
                 <BlurIn delay={0.7} distance={10}>
                   <PrimaryButton href="/docs" class="mr-5">
                     Get started

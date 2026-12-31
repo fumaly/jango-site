@@ -91,7 +91,7 @@ export function FlashlightText({ text }: { text: string }) {
           transform: 'translate(-50%, -50%)',
           transition: 'opacity 0.3s ease',
           background:
-            'radial-gradient(circle, rgba(234, 40, 69, 0.22), transparent 65%)',
+            'radial-gradient(circle, rgba(220, 31, 58, 0.24), transparent 65%)',
           filter: 'blur(30px)',
         }}
       />
@@ -104,7 +104,7 @@ export function FlashlightText({ text }: { text: string }) {
         class="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 0%, rgba(234, 40, 69, 0.08), transparent 60%)',
+            'radial-gradient(ellipse at 50% 0%, rgba(220, 31, 58, 0.09), transparent 60%)',
         }}
       />
     </div>

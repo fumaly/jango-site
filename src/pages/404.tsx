@@ -15,13 +15,13 @@ export const metadata = {
 export default function NotFound() {
   return (
     <div class="relative h-[100vh] overflow-hidden flex justify-center">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#050303] via-[#780f20] to-[#050303]" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#050303] via-[#8a2222] to-[#050303]" />
       <div class="absolute inset-0 bg-gradient-to-r from-[#050303] via-[#111] to-[#050303] opacity-0 animate-fade-in" />
       <div class="absolute inset-0 z-0 pointer-events-none">
         <Aurora stops="gray" glowColor="#444" />
         <NoiseOverlay />
       </div>
-      <div class="container relative z-10 flex justify-center items-center">
+      <div class="w-full relative z-10 flex justify-center items-center px-5">
         <div class="centered text-center flex flex-col items-center">
           <h1 class="lg:text-[12rem] text-5xl md:text-7xl lg:leading-[0.95] leading-[1.1] font-medium max-w-4xl self-center px-4 sm:px-0">
             <BlurIn>404</BlurIn>

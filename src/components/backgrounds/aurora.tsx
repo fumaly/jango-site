@@ -14,7 +14,7 @@ export interface AuroraProps {
  */
 export default function Aurora({
   stops = 'default',
-  glowColor = '#e0234e',
+  glowColor = '#dc1f3a',
   amplitude = 1.0,
   blend = 0.5,
 }: AuroraProps) {
