@@ -12,9 +12,8 @@ import { SmartLink } from '../smart-link';
  */
 export function Footer({ className = '' }: { className?: string }) {
   const copied = state(false);
-  const year = new Date().getFullYear();
 
-  const installCommand = 'npm create jango-app@latest';
+  const installCommand = 'npx create-jango-app@latest';
 
   const copyInstall = () => {
     navigator.clipboard?.writeText(installCommand).then(() => {
@@ -37,7 +36,7 @@ export function Footer({ className = '' }: { className?: string }) {
       <div class="bg-[#0b0b0b] sm:rounded-[32px] rounded-[16px] border border-[#262626] relative overflow-hidden">
         <div class="noise" />
         <FlashlightText
-          text={`$ npm create jango-app@latest<br />$ cd my-app && npm run dev`}
+          text={`$ npx create-jango-app@latest<br />$ cd my-app && npm run dev`}
         />
         <div class="grid xl:grid-cols-[30%_70%] md:grid-cols-[50%_50%] grid-cols-1 relative z-10 border-t border-[#262626]">
           <section
@@ -103,14 +102,6 @@ export function Footer({ className = '' }: { className?: string }) {
                     >
                       Contributing
                     </a>
-                  </li>
-                  <li>
-                    <SmartLink
-                      href="/docs/getting-started/migration"
-                      class="font-semibold hover:underline hover:underline-offset-4 hover:opacity-80"
-                    >
-                      Migration guide
-                    </SmartLink>
                   </li>
                 </ul>
               </div>
@@ -198,12 +189,14 @@ export function Footer({ className = '' }: { className?: string }) {
                     </SmartLink>
                   </li>
                   <li>
-                    <SmartLink
-                      href="/docs/development/benchmarks"
+                    <a
+                      href="https://github.com/fumaly/jango/releases"
                       class="font-semibold hover:underline hover:underline-offset-4 hover:opacity-80"
+                      target="_blank"
+                      rel="noreferrer"
                     >
-                      Benchmarks
-                    </SmartLink>
+                      Releases
+                    </a>
                   </li>
                   <li>
                     <a
@@ -224,7 +217,7 @@ export function Footer({ className = '' }: { className?: string }) {
                 <span class="mx-3 xl:inline block xl:opacity-100 opacity-0">
                   /
                 </span>
-                {`Copyright © 2026 - ${year} `}
+                {'Copyright © 2027 '}
                 <a
                   href="https://github.com/fumaly"
                   target="_blank"
@@ -243,19 +236,6 @@ export function Footer({ className = '' }: { className?: string }) {
                   rel="noreferrer"
                 >
                   Jango
-                </a>
-                {' '}
-                <span class="mx-3 xl:inline block xl:opacity-100 opacity-0">
-                  /
-                </span>
-                {'Site design adapted from '}
-                <a
-                  href="https://nestjs.com"
-                  target="_blank"
-                  class="underline text-white hover:opacity-80"
-                  rel="noreferrer"
-                >
-                  NestJS
                 </a>
               </p>
             </div>

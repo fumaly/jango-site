@@ -38,5 +38,3 @@ These boundaries are documented and covered by the test suite.
 - [Installation](./installation.md)
 - [Quick start](./quick-start.md)
 - [Project structure](./project-structure.md)
-- [Migration guides](./migration.md)
-- [Testing](../development/testing.md)

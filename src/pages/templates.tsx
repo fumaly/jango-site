@@ -79,7 +79,7 @@ export default function Templates() {
           <div class="mb-16">
             <CodeBlock
               lang="bash"
-              code={`npm create jango-app@latest my-app\ncd my-app\nnpm run dev`}
+              code={`npx create-jango-app@latest my-app\ncd my-app\nnpm run dev`}
             />
           </div>
 

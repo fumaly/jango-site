@@ -3,7 +3,7 @@ import { tokenize } from '../../lib/highlight';
 
 /**
  * Port of the marketing `StaticCodeEditor`, showing real Jango code in the
- * tabs instead of NestJS samples. The syntax highlighting renders token spans
+ * tabs. The syntax highlighting renders token spans
  * instead of setting innerHTML, which keeps the sample honest under Jango's
  * no-raw-HTML rules.
  */

@@ -1,34 +1,54 @@
-import { onMount, state, useHead } from 'jango-web';
+import { state, useHead } from 'jango-web';
 import { Header } from '../components/domain/header';
 import { Footer } from '../components/domain/footer';
 import { SectionSubheading } from '../components/domain/section-subheading';
-import { FeatureCards } from '../components/domain/feature-cards';
-import { ScrollReveal } from '../components/animations/reveal';
-import { BlurIn } from '../components/animations/reveal';
-import {
-  BrandsSection,
-  ProductsSection,
-  EnterpriseSection,
-  SyntaxSection,
-  TemplatesSection,
-  StatsSection,
-  TestimonialsSection,
-} from '../components/sections/sections';
-
+import { StaticCodeEditor } from '../components/domain/static-code-editor';
+import { BlurIn, ScrollReveal } from '../components/animations/reveal';
+import { CountUp } from '../components/animations/count-up';
+import { PrimaryButton, SecondaryButton } from '../components/buttons/buttons';
+import { SmartLink } from '../components/smart-link';
 import { HOME_MENU_ITEMS } from '../lib/nav';
-
-const HOME_STATS = {
-  githubStars: 0,
-  latestRelease: 'v0.4.0',
-  latestReleaseDate: '12/30/2026',
-  monthlyDownloads: 'new',
-};
 
 export const metadata = {
   title: 'Jango: The only web development framework you need',
   description:
     'Jango is a full-stack JavaScript web framework: JSX components, fine-grained reactivity, file-based routing, SSR, hydration, API routes and a production build system — in one self-contained runtime.',
 };
+
+const FEATURES = [
+  {
+    title: 'JSX components',
+    description:
+      'Props, children, context, keyed lists and error boundaries, compiled to Jango\u2019s own JSX runtime.',
+  },
+  {
+    title: 'Fine-grained reactivity',
+    description:
+      'state, effect, memo and batch patch only the DOM nodes that changed — no whole-tree diffing.',
+  },
+  {
+    title: 'File-based routing',
+    description:
+      'Static, dynamic and catch-all routes, nested layouts, route groups, loading and error boundaries.',
+  },
+  {
+    title: 'SSR & hydration',
+    description:
+      'Deterministic renderToString, streaming shells and hydration onto the served HTML.',
+  },
+  {
+    title: 'Server actions & forms',
+    description:
+      '\u201Cuse server\u201D modules with CSRF protection and progressive-enhancement forms.',
+  },
+  {
+    title: 'TypeScript first',
+    description:
+      'Types published with every release; the templates type-check against them in CI.',
+  },
+];
+
+const INSTALL_COMMAND = 'npx create-jango-app@latest my-app';
 
 export default function Home() {
   useHead({
@@ -39,133 +59,176 @@ export default function Home() {
     ],
   });
 
-  const headerStats = state(HOME_STATS);
-  const statsSection = state<{ testsCount: number; typescriptShare: number; runtimeDeps: number } | null>({
-    testsCount: 422,
-    typescriptShare: 93,
-    runtimeDeps: 1,
-  });
+  const copied = state(false);
 
-  onMount(() => {
-    // Live repo numbers, best effort; the page renders with bundled values
-    // either way.
-    fetch('/api/stats')
-      .then((r) => r.json())
-      .then((data) => {
-        headerStats.value = {
-          githubStars: data.githubStars ?? 0,
-          latestRelease: data.latestRelease ?? HOME_STATS.latestRelease,
-          latestReleaseDate: data.latestReleaseDate ?? HOME_STATS.latestReleaseDate,
-          monthlyDownloads: data.monthlyDownloads ?? HOME_STATS.monthlyDownloads,
-        };
-        if (data.testsCount) {
-          statsSection.value = {
-            testsCount: data.testsCount,
-            typescriptShare: data.typescriptShare ?? 93,
-            runtimeDeps: data.runtimeDeps ?? 1,
-          };
-        }
-      })
-      .catch(() => undefined);
-  });
+  const copyInstall = () => {
+    navigator.clipboard?.writeText(INSTALL_COMMAND).then(() => {
+      copied.value = true;
+      setTimeout(() => {
+        copied.value = false;
+      }, 2000);
+    });
+  };
 
   return (
     <>
       <Header
-        stats={headerStats.value}
         menuItems={HOME_MENU_ITEMS}
         activeId="home"
-        subheading="Jango: the only web development framework you need. Components, reactivity, routing, SSR and a production build system in one runtime, with no React and no Vite."
+        heading="The only web development framework you need"
+        subheading="Jango: components, reactivity, routing, SSR and a production build system in one runtime, with no React and no Vite."
       />
-      <div class="flex justify-center md:mt-20 mt-8 mb-0">
-        <BrandsSection />
-      </div>
-      <div class="flex justify-center mt-30">
-        <div class="container relative md:px-0 px-5">
-          <div class="grid md:grid-cols-[60%_10%_30%] sm:grid-cols-[60%_5%_35%] grid-rows-[auto] gap-0">
-            <div>
-              <SectionSubheading>What is Jango</SectionSubheading>
-              <ScrollReveal
-                ElementTag="h2"
-                className="font-medium md:text-5xl sm:text-3xl text-4xl mb-4 md:leading-14 sm:leading-10 leading-12"
-                enableBlur
-              >
-                A modern framework for full-stack apps, from one file to production
-              </ScrollReveal>
-            </div>
-            <span></span>
+
+      {/* Features */}
+      <section class="container relative md:px-0 px-5 pt-24">
+        <div class="max-w-[1200px]">
+          <SectionSubheading>Everything included</SectionSubheading>
+          <ScrollReveal
+            ElementTag="h2"
+            className="font-medium md:text-5xl sm:text-3xl text-4xl mb-4 md:leading-14 sm:leading-10 leading-12"
+            enableBlur
+          >
+            One runtime, the whole stack
+          </ScrollReveal>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 rounded-[24px] overflow-hidden mt-12 max-w-[1200px]">
+          {FEATURES.map((feature, index) => (
             <BlurIn
-              className="font-mono text-sm opacity-70 leading-6 font-light sm:pt-10 pt-4"
+              key={feature.title}
+              delay={0.08 * index}
+              duration={0.7}
+              distance={16}
+              className="bg-bg"
             >
-              <p>
-                Built on TypeScript and Node.js, Jango ships its own JSX
-                runtime, dependency-tracked reactivity, file-based routing,
-                SSR with hydration and a production build system. Start with
-                one page and grow into layouts, loaders and server actions.
+              <div class="p-8 h-full">
+                <div class="font-mono text-xs opacity-40 mb-6">
+                  {String(index + 1).padStart(2, '0')}
+                </div>
+                <h3 class="text-lg font-semibold mb-3">{feature.title}</h3>
+                <p class="opacity-70 text-sm font-mono leading-6 font-light">
+                  {feature.description}
+                </p>
+              </div>
+            </BlurIn>
+          ))}
+        </div>
+      </section>
+
+      {/* Code */}
+      <section class="container relative md:px-0 px-5 pt-32 pb-8">
+        <div class="grid grid-rows-[auto] lg:grid-cols-[52%_8%_40%] grid-cols-[100%_100%] md:gap-0 gap-16">
+          <BlurIn distance={250} delay={0.1}>
+            <StaticCodeEditor />
+          </BlurIn>
+          <span></span>
+          <div class="lg:pt-16">
+            <SectionSubheading>Syntax</SectionSubheading>
+            <ScrollReveal
+              ElementTag="h2"
+              className="font-medium lg:text-5xl md:text-4xl sm:text-5xl text-[2.5rem] mb-6 lg:leading-14 sm:leading-12 leading-12"
+              enableBlur
+            >
+              Familiar TSX, compiled by Jango
+            </ScrollReveal>
+            <BlurIn delay={0.2}>
+              <p class="font-mono text-sm opacity-70 leading-6 font-light max-w-md">
+                Components compile to Jango’s own runtime — the same
+                primitives on the server and in the browser, with no other
+                framework underneath.
               </p>
+            </BlurIn>
+            <BlurIn delay={0.3}>
+              <SecondaryButton href="/docs/getting-started/quick-start" class="mt-10">
+                Read the docs
+              </SecondaryButton>
             </BlurIn>
           </div>
         </div>
-      </div>
-      <div class="lg:pt-50 lg:pb-40 pt-40 pb-16 flex justify-center overflow-hidden">
-        <FeatureCards
-          className="custom-bounceCards"
-          cards={[
-            {
-              icon: '/features-icons/jsx.svg',
-              title: 'JSX Components',
-              description:
-                'Components with props, children, context, keyed lists and error boundaries — compiled to Jango\u2019s own JSX runtime.',
-            },
-            {
-              icon: '/features-icons/reactivity.svg',
-              title: 'Fine-grained Reactivity',
-              description:
-                'state, effect, memo and batch update only the DOM nodes that changed — no whole-tree diffing.',
-            },
-            {
-              icon: '/features-icons/routing.svg',
-              title: 'File-based Routing',
-              description:
-                'Static, dynamic and catch-all routes, nested layouts, route groups, loading and error boundaries.',
-            },
-            {
-              icon: '/features-icons/ssr.svg',
-              title: 'SSR & Hydration',
-              description:
-                'Deterministic renderToString, streaming shells and hydration onto the served HTML.',
-            },
-            {
-              icon: '/features-icons/actions.svg',
-              title: 'Server Actions',
-              description:
-                '\u201Cuse server\u201D modules with CSRF protection, plus progressive-enhancement forms.',
-            },
-            {
-              icon: '/features-icons/api-routes.svg',
-              title: 'API Routes',
-              description:
-                'Standard Request/Response handlers under src/pages/api with middleware and sessions.',
-            },
-            {
-              icon: '/features-icons/typescript.svg',
-              title: 'TypeScript First',
-              description:
-                '93% TypeScript, types published with every release, type-checked templates out of the box.',
-            },
-          ]}
-          enableHover
-        />
-      </div>
-      <ProductsSection />
-      <EnterpriseSection className="lg:pt-30 pt-0" />
-      <SyntaxSection className="mt-30 pt-2 pb-30" />
-      <TemplatesSection className="sm:pt-30 pt-0" />
-      <div class="sm:p-10 sm:mt-50 mt-20 p-4">
-        <StatsSection stats={statsSection.value} />
-      </div>
-      <TestimonialsSection />
-      <Footer className="mt-20" />
+      </section>
+
+      {/* Stats */}
+      <section class="container relative md:px-0 px-5 pt-24 pb-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 rounded-[24px] border border-white/10 divide-x divide-y lg:divide-y-0 divide-white/10 overflow-hidden max-w-[1200px]">
+          <div class="p-8 lg:p-10">
+            <div class="text-4xl lg:text-5xl font-medium">
+              <BlurIn>v0.4.0</BlurIn>
+            </div>
+            <div class="font-mono text-xs opacity-60 mt-3 uppercase tracking-widest">
+              Latest release
+            </div>
+          </div>
+          <div class="p-8 lg:p-10">
+            <div class="text-4xl lg:text-5xl font-medium">
+              <CountUp to={1} duration={1.2} />
+            </div>
+            <div class="font-mono text-xs opacity-60 mt-3 uppercase tracking-widest">
+              Runtime dependencies
+            </div>
+          </div>
+          <div class="p-8 lg:p-10">
+            <div class="text-4xl lg:text-5xl font-medium">
+              <CountUp to={93} duration={1.2} />%
+            </div>
+            <div class="font-mono text-xs opacity-60 mt-3 uppercase tracking-widest">
+              TypeScript
+            </div>
+          </div>
+          <div class="p-8 lg:p-10">
+            <div class="text-4xl lg:text-5xl font-medium">
+              <CountUp to={422} duration={1.2} separator="," />
+            </div>
+            <div class="font-mono text-xs opacity-60 mt-3 uppercase tracking-widest">
+              Test cases
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Start */}
+      <section class="container relative md:px-0 px-5 pt-24 pb-8">
+        <div class="max-w-[1200px]">
+          <SectionSubheading>Start a project</SectionSubheading>
+          <ScrollReveal
+            ElementTag="h2"
+            className="font-medium md:text-5xl sm:text-3xl text-4xl mb-4 md:leading-14 sm:leading-10 leading-12"
+            enableBlur
+          >
+            Four templates, one command
+          </ScrollReveal>
+          <BlurIn delay={0.15}>
+            <p class="font-mono text-sm opacity-70 leading-6 font-light max-w-xl">
+              minimal, dashboard, blog or forms — each installs, type-checks
+              and runs with the published package.
+            </p>
+          </BlurIn>
+          <BlurIn delay={0.25}>
+            <div
+              class="flex items-center gap-4 mt-10 px-6 py-5 rounded-[24px] bg-white/5 border border-white/10 max-w-2xl cursor-pointer group"
+              onClick={copyInstall}
+            >
+              <code class="font-mono text-xs sm:text-sm text-white/90 truncate">
+                {`$ ${INSTALL_COMMAND}`}
+              </code>
+              <span class="ml-auto font-mono text-xs uppercase tracking-widest opacity-50 group-hover:opacity-90 transition-opacity whitespace-nowrap">
+                {copied.value ? 'Copied!' : 'Copy'}
+              </span>
+            </div>
+          </BlurIn>
+          <BlurIn delay={0.35}>
+            <div class="mt-10 flex items-center gap-6 flex-wrap">
+              <PrimaryButton href="/templates">Browse templates</PrimaryButton>
+              <SmartLink
+                href="/docs/getting-started/introduction"
+                class="font-semibold hover:underline underline-offset-4"
+              >
+                or read the introduction
+              </SmartLink>
+            </div>
+          </BlurIn>
+        </div>
+      </section>
+
+      <Footer className="mt-24" />
     </>
   );
 }

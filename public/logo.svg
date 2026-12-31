@@ -1,10 +1,7 @@
-<svg width="264" height="264" viewBox="0 0 264 264" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Jango mark: rounded "J" built from a stroke, with a signal dot -->
-  <path
-    d="M168 40v108a56 56 0 0 1-56 56c-10 0-19.5-2.6-27.6-7.2l15.9-31.6A23.3 23.3 0 0 0 144.7 148V40H168Z"
-    fill="#ea2845"
-  />
-  <circle cx="156.4" cy="65.4" r="11.6" fill="#ea2845"/>
-  <circle cx="156.4" cy="65.4" r="23" stroke="#ea2845" stroke-opacity="0.45" stroke-width="6"/>
-  <circle cx="156.4" cy="65.4" r="36" stroke="#ea2845" stroke-opacity="0.18" stroke-width="6"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1091 371" fill="#dc1f3a"><title>Jango</title><filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.00346 0.00449" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="13.74294" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#ink)" fill-rule="evenodd">
+<path d="M106 0H180V252Q180 350 90 350Q0 350 0 252V225H74V258Q74 287 90 287Q106 287 106 258Z"/>
+<path d="M209 347L265 0H363L419 347H345L336 278H292L283 347ZM299 220H329L314 95Z"/>
+<path d="M448 347V0H522L564 160V0H638V347H566L522 185V347Z"/>
+<path d="M857 118H784V87Q784 61 763 61Q741 61 741 87V256Q741 286 761 286Q784 286 784 256V222H757V162H857V347H809L801 318Q785 350 747 350Q667 350 667 252V88Q667 -3 763 -3Q857 -3 857 88Z"/>
+<path transform="translate(202 0)" d="M774.5 350.3Q730.5 350.3 707.3 325.2Q684 300 684 252.5V87.6Q684 43 707.1 19.9Q730.1 -3.2 774.5 -3.2Q819 -3.2 842 19.9Q865 43 865 87.6V252.5Q865 300 841.8 325.2Q818.5 350.3 774.5 350.3ZM775.2 286.4Q791.8 286.4 791.8 255.9V86.4Q791.8 60.8 775.6 60.8Q757.2 60.8 757.2 87V256.3Q757.2 272.4 761.4 279.4Q765.6 286.4 775.2 286.4Z"/>
+</g></svg>

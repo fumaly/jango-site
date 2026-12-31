@@ -24,7 +24,6 @@ const SECTIONS = [
   { dir: 'concepts', title: 'Core Concepts' },
   { dir: 'api', title: 'API Reference' },
   { dir: 'deployment', title: 'Deployment' },
-  { dir: 'development', title: 'Development' },
 ];
 
 /** Standalone pages that render at the top level. */

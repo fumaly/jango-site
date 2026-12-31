@@ -85,7 +85,7 @@ export function Header({
                   ) : null}
                   <div class="flex justify-start">
                     <a href="/" aria-label="Jango home">
-                      <img src="/logo.svg" alt="Jango Logo" class="h-10" />
+                      <img src="/logo.svg" alt="Jango" class="h-9" />
                     </a>
                   </div>
 
@@ -165,7 +165,7 @@ export function Header({
           </BlurIn>
 
           {variant === 'full' && (
-            <div class="centered text-center pt-[6.5rem] 2xl:pt-[7rem] flex flex-col items-center pb-40">
+            <div class="pt-[6.5rem] 2xl:pt-[7rem] flex flex-col items-start pb-40 max-w-[1200px]">
               {breadcrumb && (
                 <BlurIn>
                   <SectionSubheading>{breadcrumb}</SectionSubheading>
@@ -175,19 +175,19 @@ export function Header({
                 class={`
               ${
                 shrink
-                  ? 'lg:text-[7rem] lg:leading-[0.95] text-5xl md:text-7xl leading-[1.1]'
+                  ? 'lg:text-[5.5rem] lg:leading-[0.98] text-5xl md:text-7xl leading-[1.05]'
                   : 'lg:text-[4rem] lg:leading-[1.15] text-4xl md:text-5xl leading-[1]'
-              } font-medium max-w-4xl self-center px-4 sm:px-0
+              } font-medium max-w-5xl self-start text-left px-4 sm:px-0
             `}
               >
                 <WordByWord>{heading}</WordByWord>
               </h1>
               <BlurIn delay={0.35}>
-                <p class="mt-4 sm:text-sm text-[0.8rem] font-light font-mono opacity-80 max-w-2xl sm:leading-[24px] leading-[22px] lg:p-0 px-8">
+                <p class="mt-6 sm:text-sm text-[0.8rem] font-light font-mono opacity-80 max-w-xl sm:leading-[24px] leading-[22px] text-left lg:px-0 px-8">
                   {subheading}
                 </p>
               </BlurIn>
-              <div class={`${shrink ? 'mt-24 2xl:mt-20' : 'mt-10'} flex gap-5`}>
+              <div class={`${shrink ? 'mt-12 2xl:mt-10' : 'mt-10'} flex gap-5 flex-wrap lg:px-0 px-4 sm:px-0`}>
                 <BlurIn delay={0.7} distance={10}>
                   <PrimaryButton href="/docs" class="mr-5">
                     Get started
