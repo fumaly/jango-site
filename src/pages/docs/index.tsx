@@ -8,10 +8,7 @@ export const metadata = {
     'The Jango guide: getting started, core concepts, the API reference, deployment and architecture.',
 };
 
-/**
- * /docs renders the guide landing (the Introduction), matching the nextjs.org
- * behaviour where /docs opens the first page of Getting Started.
- */
+/** /docs opens the first page of Getting Started. */
 export default function DocsIndex() {
   const page = DOC_PAGES.find((p) => p.slug === 'getting-started/introduction');
   if (!page) {

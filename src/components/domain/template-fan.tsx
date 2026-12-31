@@ -1,140 +1,101 @@
-import { state } from 'jango-web';
 import { BlurIn } from '../animations/reveal';
 import { SmartLink } from '../smart-link';
-import { useMountEffect } from '../../lib/mount';
 import { childrenToText } from '../../lib/children';
+import { useMountEffect } from '../../lib/mount';
 
-/**
- * Port of the marketing `CoursesFan`/`CourseCard`, presenting Jango's
- * official templates as a fanned deck of cards that straightens out as you
- * scroll past it.
- */
-
-interface FanCard {
+interface TemplateCard {
   title: string;
   description: string;
   tag: string;
-  color: string;
+  accent: string;
   href: string;
 }
 
-const TEMPLATES: FanCard[] = [
+const TEMPLATES: TemplateCard[] = [
   {
     title: 'minimal',
     description: 'A bare app shell, one page, one stylesheet.',
     tag: 'npm create jango-app',
-    color: '100,100,100',
+    accent: '#d6ff5c',
     href: '/templates#minimal',
   },
   {
     title: 'dashboard',
     description: 'Nested layouts, loaders and a loading boundary.',
     tag: 'jango dev',
-    color: '166,13,116',
+    accent: '#5eead4',
     href: '/templates#dashboard',
   },
   {
     title: 'blog',
     description: 'Dynamic routes, markdown-ish content, not-found page.',
     tag: 'src/pages/blog/[slug].tsx',
-    color: '0,108,128',
+    accent: '#8fd3ff',
     href: '/templates#blog',
   },
   {
     title: 'forms',
     description: 'Server actions, validation and progressive forms.',
     tag: '"use server"',
-    color: '192,13,39',
+    accent: '#ffb86b',
     href: '/templates#forms',
   },
 ];
 
-const BASE_ROTATION = 10;
-const BASE_TRANSLATE_X = 150;
-const BASE_TRANSLATE_Y = 30;
-
 export function TemplateFan() {
-  const revealed = state(false);
-  const hovered = state<number | null>(null);
-
-  useMountEffect(() => {
-    const t = setTimeout(() => {
-      revealed.value = true;
-    }, 150);
-    return () => clearTimeout(t);
-  });
-
-  const midIndex = (TEMPLATES.length - 1) / 2;
-
-  const transformFor = (index: number) => {
-    if (!revealed.value) {
-      return 'translateY(200px) rotate(0deg)';
-    }
-    const offset = index - midIndex;
-    const rotate = offset === 0 ? 0 : offset < 0 ? BASE_ROTATION : -BASE_ROTATION;
-    const x = offset * BASE_TRANSLATE_X;
-    const y = Math.abs(offset) * BASE_TRANSLATE_Y;
-    if (hovered.value === index) {
-      return `translate(0px, 0px) rotate(0deg) scale(1.04)`;
-    }
-    return `translate(${x}px, ${y}px) rotate(${rotate}deg)`;
-  };
-
   return (
-    <div
-      class="relative flex justify-center items-end h-[420px] w-full overflow-visible my-10"
-      style={{ perspective: '1400px' }}
-    >
-      {TEMPLATES.map((tpl, index) => {
-        const offset = index - midIndex;
-        return (
-          <div
-            key={tpl.title}
-            class="absolute w-[280px] rounded-[24px] border border-white/10 cursor-pointer overflow-hidden"
-            style={{
-              transform: transformFor(index),
-              transition:
-                'transform 0.9s cubic-bezier(0.22,1,0.36,1), opacity 0.9s ease',
-              opacity: revealed.value ? '1' : '0',
-              zIndex: hovered.value === index ? 30 : 20 - Math.abs(offset),
-              transitionDelay: `${index * 0.12}s`,
-              background: `linear-gradient(135deg, rgba(${tpl.color}, 0.55), rgba(10,10,10,0.95))`,
-            }}
-            onMouseEnter={() => (hovered.value = index)}
-            onMouseLeave={() => (hovered.value = null)}
+    <div class="mt-14 w-full">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <span class="eyebrow">Template index</span>
+        <span class="eyebrow text-white/30">04 starters / typed</span>
+      </div>
+
+      {TEMPLATES.map((tpl, index) => (
+        <BlurIn key={tpl.title} delay={0.05 + index * 0.06} duration={0.7} distance={12}>
+          <SmartLink
+            href={tpl.href}
+            class="group grid grid-cols-[30px_1fr_32px] items-center gap-x-4 gap-y-0 border-b border-white/10 px-2 py-6 transition-colors hover:bg-white/[0.035] sm:grid-cols-[48px_190px_220px_1fr_36px] sm:gap-6 sm:px-4 sm:py-8"
           >
-            <SmartLink href={tpl.href} class="block p-8 text-left">
-              <div class="font-mono text-xs opacity-60 mb-6 truncate">
-                {tpl.tag}
+            <span class="self-start pt-1 font-mono text-[10px] tracking-[0.16em] text-[var(--primary-color)] sm:self-center sm:pt-0">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-3">
+                <span
+                  class="inline-block h-2 w-2 shrink-0"
+                  style={{ backgroundColor: tpl.accent }}
+                />
+                <h3 class="font-display text-2xl font-medium leading-none tracking-[-0.04em] text-white sm:text-3xl">
+                  {tpl.title}
+                </h3>
               </div>
-              <h3 class="text-2xl font-semibold mb-3">{tpl.title}</h3>
-              <p class="text-sm opacity-70 font-mono font-light leading-6">
+              <p class="mt-2 font-mono text-[11px] font-light leading-5 text-[var(--color-muted)] sm:hidden">
                 {tpl.description}
               </p>
-              <div class="mt-8 flex items-center gap-2 text-sm font-semibold">
-                Use template
-                <svg
-                  class="w-4 h-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
-              </div>
-            </SmartLink>
-          </div>
-        );
-      })}
+              <span class="mt-2 block truncate font-mono text-[9px] uppercase tracking-[0.14em] text-white/30 sm:hidden">
+                {tpl.tag}
+              </span>
+            </div>
+
+            <span class="hidden truncate font-mono text-[9px] uppercase tracking-[0.14em] text-white/30 sm:block">
+              {tpl.tag}
+            </span>
+
+            <p class="hidden font-mono text-[11px] font-light leading-6 text-[var(--color-muted)] sm:block">
+              {tpl.description}
+            </p>
+
+            <span class="grid h-8 w-8 place-items-center border border-white/12 text-xs text-white/45 transition-colors group-hover:border-[var(--primary-color)] group-hover:text-[var(--primary-color)] sm:h-9 sm:w-9">
+              -&gt;
+            </span>
+          </SmartLink>
+        </BlurIn>
+      ))}
     </div>
   );
 }
 
-/**
- * Port of `LettersReveal`: a sticky section where characters of the heading
- * light up one by one as you scroll through it, then a sub-caption fades in.
- */
 export function LettersReveal({
   children,
   subComponent,
@@ -179,7 +140,20 @@ export function LettersReveal({
     };
   });
 
-  const chars = Array.from(heading);
+  const words = heading.split(/\s+/).filter(Boolean);
+  const wordSpans: unknown[] = [];
+  words.forEach((word, wi) => {
+    wordSpans.push(
+      <span key={`word-${wi}`} class="inline-block whitespace-nowrap">
+        {Array.from(word).map((c, i) => (
+          <span key={i} class="char inline-block opacity-20">
+            {c}
+          </span>
+        ))}
+      </span>,
+    );
+    if (wi < words.length - 1) wordSpans.push(' ');
+  });
 
   return (
     <div id={id} class="will-change-transform h-[300vh] relative">
@@ -188,11 +162,7 @@ export function LettersReveal({
           <div class="relative flex flex-col items-center justify-center h-full w-full">
             <BlurIn>
               <h4 class="text-center font-medium leading-[1.1] text-[9vw] lg:text-[7vw] max-w-full px-6">
-                {chars.map((c, i) => (
-                  <span key={i} class="char inline-block opacity-20">
-                    {c === ' ' ? ' ' : c}
-                  </span>
-                ))}
+                {wordSpans as never}
               </h4>
             </BlurIn>
           </div>

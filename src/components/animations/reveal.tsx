@@ -117,15 +117,12 @@ export function WordByWord({ children }: { children: Props['children'] }) {
 
   return (
     <span data-anim="words" data-stagger="0.15" data-duration="0.85">
-      {words.map((word, i) => (
-        <span
-          key={i}
-          class="word"
-          style={{ display: 'inline-block', marginRight: '0.25em' }}
-        >
+      {words.flatMap((word, i) => [
+        <span key={i} class="word" style={{ display: 'inline-block' }}>
           {word}
-        </span>
-      ))}
+        </span>,
+        i < words.length - 1 ? ' ' : '',
+      ])}
     </span>
   );
 }

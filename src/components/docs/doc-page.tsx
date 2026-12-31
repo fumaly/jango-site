@@ -5,9 +5,8 @@ import { OnThisPage } from './docs-ui';
 import { SmartLink } from '../smart-link';
 
 /**
- * The documentation article layout: breadcrumb, article column (markdown) and
- * the "On this page" TOC rail — mirroring the nextjs.org docs reading
- * experience.
+ * Documentation article layout: breadcrumb, reading column and an
+ * "On this page" rail with scroll-spy.
  */
 export function DocArticle({ page }: { page: DocPage }) {
   const parent =
@@ -48,7 +47,7 @@ export function DocArticle({ page }: { page: DocPage }) {
             {page.prev ? (
               <SmartLink
                 href={`/docs/${page.prev.slug}`}
-                class="group rounded-2xl border border-white/10 hover:border-white/25 p-5 transition-colors"
+                class="group border border-white/10 p-5 transition-colors hover:border-[var(--primary-color)]/60 hover:bg-white/[0.025]"
               >
                 <span class="font-mono text-xs text-white/40 block mb-1.5">
                   ← Previous
@@ -63,7 +62,7 @@ export function DocArticle({ page }: { page: DocPage }) {
             {page.next ? (
               <SmartLink
                 href={`/docs/${page.next.slug}`}
-                class="group rounded-2xl border border-white/10 hover:border-white/25 p-5 transition-colors text-right sm:col-start-2"
+                class="group border border-white/10 p-5 text-right transition-colors hover:border-[var(--primary-color)]/60 hover:bg-white/[0.025] sm:col-start-2"
               >
                 <span class="font-mono text-xs text-white/40 block mb-1.5">
                   Next →

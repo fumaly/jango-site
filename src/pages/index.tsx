@@ -75,28 +75,26 @@ export default function Home() {
         stats={headerStats.value}
         menuItems={HOME_MENU_ITEMS}
         activeId="home"
-        subheading="Jango: the only web development framework you need. Components, reactivity, routing, SSR and a production build system in one runtime, with no React and no Vite."
+        heading="One runtime. The whole stack"
+        subheading="A self-contained JavaScript framework for people who want to read the whole system: TSX, fine-grained reactivity, file routes, SSR, actions and builds in one runtime."
       />
-      <div class="flex justify-center md:mt-20 mt-8 mb-0">
+      <div class="mt-12 flex justify-center md:mt-16">
         <BrandsSection />
       </div>
-      <div class="flex justify-center mt-30">
-        <div class="container relative md:px-0 px-5">
-          <div class="grid md:grid-cols-[60%_10%_30%] sm:grid-cols-[60%_5%_35%] grid-rows-[auto] gap-0">
-            <div>
-              <SectionSubheading>What is Jango</SectionSubheading>
-              <ScrollReveal
-                ElementTag="h2"
-                className="font-medium md:text-5xl sm:text-3xl text-4xl mb-4 md:leading-14 sm:leading-10 leading-12"
-                enableBlur
-              >
-                A modern framework for full-stack apps, from one file to production
-              </ScrollReveal>
-            </div>
-            <span></span>
-            <BlurIn
-              className="font-mono text-sm opacity-70 leading-6 font-light sm:pt-10 pt-4"
+      <section class="mx-auto mt-20 w-full max-w-[1440px] px-5 sm:mt-24 sm:px-8 lg:px-10">
+        <div class="grid gap-10 border-t border-white/10 pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+          <div>
+            <SectionSubheading index="01">What is Jango</SectionSubheading>
+            <ScrollReveal
+              ElementTag="h2"
+              className="max-w-3xl font-display text-4xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-5xl lg:text-6xl"
+              enableBlur
             >
+              A framework you can read end to end.
+            </ScrollReveal>
+          </div>
+          <div class="lg:border-l lg:border-white/10 lg:pl-10">
+            <BlurIn className="font-mono text-[11px] font-light leading-6 text-[var(--color-muted)] sm:text-[12px]">
               <p>
                 Built on TypeScript and Node.js, Jango ships its own JSX
                 runtime, dependency-tracked reactivity, file-based routing,
@@ -104,10 +102,15 @@ export default function Home() {
                 one page and grow into layouts, loaders and server actions.
               </p>
             </BlurIn>
+            <div class="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-4 font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+              <span>compiler<br />esbuild</span>
+              <span>renderer<br />stream</span>
+              <span>runtime<br />one pkg</span>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="lg:pt-50 lg:pb-40 pt-40 pb-16 flex justify-center overflow-hidden">
+      </section>
+      <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10 lg:pt-24 lg:pb-32 pt-20 pb-14">
         <FeatureCards
           className="custom-bounceCards"
           cards={[
@@ -154,7 +157,6 @@ export default function Home() {
                 '93% TypeScript, types published with every release, type-checked templates out of the box.',
             },
           ]}
-          enableHover
         />
       </div>
       <ProductsSection />

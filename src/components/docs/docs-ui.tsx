@@ -4,7 +4,7 @@ import { DOC_PAGES, DOC_SECTIONS } from '../../content/docs.generated';
 import { useMountEffect } from '../../lib/mount';
 
 /* ------------------------------------------------------------------ */
-/* Sidebar — nextjs.org-style collapsible groups with active link      */
+/* Sidebar: collapsible sections with a highlighted active page          */
 /* ------------------------------------------------------------------ */
 
 export function DocsSidebar({
@@ -26,7 +26,7 @@ export function DocsSidebar({
           <span class="font-mono text-xs uppercase tracking-widest opacity-50">
             Guide
           </span>
-          <span class="font-mono text-xs px-2 py-0.5 rounded-full border border-white/15 opacity-60">
+          <span class="border border-white/15 px-2 py-0.5 font-mono text-[9px] tracking-[0.12em] opacity-60">
             v0.4.0
           </span>
         </div>

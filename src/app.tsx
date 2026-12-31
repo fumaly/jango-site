@@ -17,11 +17,7 @@ export default component(function App({ children }: Props) {
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap',
-      },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Geist+Mono:wght@200..800&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@200..800&family=Geist+Mono:wght@200..800&display=swap',
       },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
     ],

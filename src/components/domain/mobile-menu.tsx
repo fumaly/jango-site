@@ -26,24 +26,29 @@ export function MobileMenu({ open, close, items }: MobileMenuProps) {
 
   return (
     <div
-      class="fixed block lg:hidden left-0 top-0 w-full h-full bg-[#111111] z-50 flex flex-col flex-start p-8 justify-center"
+      class="fixed left-0 top-0 z-50 flex h-full w-full flex-col overflow-y-auto bg-[var(--color-bg)] p-8 lg:hidden"
       style={{
         transform: open ? 'translateX(0)' : 'translateX(100%)',
         opacity: open ? '1' : '0',
+        visibility: open ? 'visible' : 'hidden',
         transition: 'transform 0.25s ease-in-out, opacity 0.15s ease-in-out',
         pointerEvents: open ? 'auto' : 'none',
       }}
     >
       <button
-        class="absolute top-6 right-6 w-6 h-6 cursor-pointer bg-transparent border-none"
-        aria-label="Close menu"
+        type="button"
+        class="absolute right-6 top-6 h-6 w-6 cursor-pointer border-0 bg-transparent p-0"
+        aria-label="Close navigation"
         onClick={close}
       >
         <div class="w-full h-[2px] bg-white rotate-45 absolute top-1/2 left-0" />
         <div class="w-full h-[2px] bg-white -rotate-45 absolute top-1/2 left-0" />
       </button>
-      <div class="flex flex-1" />
-      <div class="mb-6 flex flex-col flex-start uppercase text-4xl font-semibold">
+      <div class="mb-10 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)]">
+        Navigation / Jango 0.4
+      </div>
+      <div class="flex-1" />
+      <div class="mb-8 flex flex-col font-display text-5xl font-medium tracking-[-0.05em]">
         {items.map((item, index) => (
           <div key={item.href} class="mb-2">
             <a
@@ -55,17 +60,19 @@ export function MobileMenu({ open, close, items }: MobileMenuProps) {
               }}
             >
               <span>{item.label}</span>
-              <span class="ml-2 text-sm font-normal opacity-50">{index + 1}</span>
+              <span class="mb-1 ml-3 font-mono text-[10px] tracking-[0.18em] text-[var(--primary-color)]">
+                {String(index + 1).padStart(2, '0')}
+              </span>
             </a>
           </div>
         ))}
       </div>
-      <div class="flex flex-row flex-1 items-end opacity-100 justify-center">
+      <div class="flex flex-1 flex-row items-end justify-center">
         <div class="flex items-center justify-center space-x-5">
           <a
             href="https://github.com/fumaly/jango"
             target="_blank"
-            class="icon hover:opacity-60 transition-opacity"
+            class="icon grid h-11 w-11 place-items-center border border-white/15 text-white/70 transition-colors hover:border-[var(--primary-color)] hover:text-[var(--primary-color)]"
             rel="noreferrer"
             aria-label="GitHub"
           >
@@ -80,7 +87,7 @@ export function MobileMenu({ open, close, items }: MobileMenuProps) {
           <a
             href="https://www.npmjs.com/package/jango-web"
             target="_blank"
-            class="icon hover:opacity-60 transition-opacity"
+            class="icon grid h-11 w-11 place-items-center border border-white/15 text-white/70 transition-colors hover:border-[var(--primary-color)] hover:text-[var(--primary-color)]"
             rel="noreferrer"
             aria-label="npm"
           >
@@ -102,4 +109,4 @@ export const GITHUB_PATH =
   'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12';
 
 export const NPM_PATH =
-  'M0 7.322l2.638-.68v9.614l3.742-.982V5.644l2.598.68V2.52L0 4.912v2.41zM11.67 13.67l2.595.68V6.42l-2.596.68v6.57zm0-9.374l2.596-.68V.552L11.67 1.23v3.066zM15.837 17.044l2.597.68V4.13l-2.597.68v12.234zM19.273 4.637v12.253L24 18.113V8.766l-2.257-.591v-3.26l-2.47.722z';
+  'M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z';

@@ -1,4 +1,4 @@
-import { state } from 'jango-web';
+import { state, type RenderResult } from 'jango-web';
 import { SmartLink } from '../components/smart-link';
 import { tokenize, tokenizeShell } from './highlight';
 
@@ -274,7 +274,7 @@ function buildList(raw: RawItem[], indent: number): Block {
 
 /* ----------------------------- renderer ----------------------------- */
 
-function renderInline(nodes: Inline[]): unknown[] {
+function renderInline(nodes: Inline[]): RenderResult[] {
   return nodes.map((n, key) => {
     switch (n.t) {
       case 'text':

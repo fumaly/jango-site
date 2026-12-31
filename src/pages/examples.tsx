@@ -3,7 +3,7 @@ import { Header } from '../components/domain/header';
 import { Footer } from '../components/domain/footer';
 import { BlurIn, ScrollReveal } from '../components/animations/reveal';
 import { SectionSubheading } from '../components/domain/section-subheading';
-import { SmartLink } from '../components/smart-link';
+import { PrimaryButton } from '../components/buttons/buttons';
 import { DOC_MENU_ITEMS } from '../lib/nav';
 
 export const metadata = {
@@ -12,10 +12,6 @@ export const metadata = {
     'Runnable Jango examples from the repository: basic pages, interactivity, full-stack data loading, API routes and forms.',
 };
 
-/**
- * The examples gallery mirrors nextjs.org/examples: a grid of cards that link
- * straight into the repository.
- */
 const EXAMPLES = [
   {
     title: 'basic',
@@ -62,7 +58,7 @@ export default function Examples() {
   });
 
   return (
-    <div class="min-h-screen flex flex-col bg-bg">
+    <div class="flex min-h-screen flex-col bg-bg">
       <Header
         menuItems={DOC_MENU_ITEMS}
         activeId="examples"
@@ -71,72 +67,77 @@ export default function Examples() {
       />
 
       <main class="flex-1">
-        <div class="mx-auto max-w-[1100px] px-6 lg:px-10 pt-20 pb-24">
-          <SectionSubheading>Examples</SectionSubheading>
-          <ScrollReveal
-            ElementTag="h1"
-            className="font-medium md:text-6xl text-4xl leading-[1.05] mb-6"
-            enableBlur
-          >
-            Copy an example. Ship something today.
-          </ScrollReveal>
-          <BlurIn delay={0.2}>
-            <p class="font-mono text-sm opacity-70 leading-6 font-light max-w-2xl mb-16">
-              <span>
-                Every example lives in the Jango repository, installs with one command and runs against the published package. Clone it, run <code>jango dev</code>, and start editing.
-              </span>
-            </p>
-          </BlurIn>
+        <div class="border-b border-white/10">
+          <div class="mx-auto max-w-[1440px] px-5 pt-16 pb-14 sm:px-8 sm:pt-20 lg:px-10">
+            <SectionSubheading index="00">Examples</SectionSubheading>
+            <ScrollReveal
+              ElementTag="h1"
+              className="max-w-4xl font-display text-5xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-6xl lg:text-7xl"
+              enableBlur
+            >
+              Copy an example. Ship something today.
+            </ScrollReveal>
+            <BlurIn delay={0.2}>
+              <p class="mt-6 max-w-2xl font-mono text-[11px] font-light leading-6 text-[var(--color-muted)] sm:text-[12px]">
+                Every example lives in the Jango repository, installs with one
+                command and runs against the published package. Clone it, run{' '}
+                <code>jango dev</code>, and start editing.
+              </p>
+            </BlurIn>
+          </div>
+        </div>
 
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div class="mb-6 flex items-center justify-between border-b border-white/10 pb-3">
+            <span class="eyebrow">Example index</span>
+            <span class="eyebrow text-white/30">06 repos / runnable</span>
+          </div>
+
+          <div class="grid border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-3">
             {EXAMPLES.map((example, index) => (
-              <BlurIn key={example.title} delay={0.1 + index * 0.08} duration={0.7} distance={20}>
+              <BlurIn key={example.title} delay={0.06 + index * 0.07} duration={0.7} distance={16} className="h-full">
                 <a
                   href={example.href}
                   target="_blank"
                   rel="noreferrer"
-                  class="group block h-full rounded-[24px] border border-white/10 hover:border-white/25 transition-colors overflow-hidden"
+                  class="group flex h-full min-h-[300px] flex-col border-r border-b border-white/10 bg-[var(--color-surface)] p-7 transition-colors hover:bg-[#0f2117]"
                 >
-                  <div class="p-7 flex flex-col h-full">
-                    <div class="flex items-center justify-between mb-6">
-                      <span class="font-mono text-xs px-3 py-1 rounded-full border border-white/15 text-white/60">
-                        {example.title}
-                      </span>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        class="w-4 h-4 text-white/30 group-hover:text-white transition-colors"
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] tracking-[0.18em] text-[var(--primary-color)]">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span class="font-mono text-sm text-white/30 transition-colors group-hover:text-[var(--primary-color)]">
+                      -&gt;
+                    </span>
+                  </div>
+
+                  <h2 class="mt-12 font-display text-3xl font-medium leading-none tracking-[-0.04em] sm:text-4xl">
+                    {example.title}
+                  </h2>
+                  <p class="mt-4 max-w-sm font-mono text-[11px] font-light leading-6 text-[var(--color-muted)]">
+                    {example.description}
+                  </p>
+
+                  <div class="mt-auto flex flex-wrap gap-2 border-t border-white/10 pt-5">
+                    {example.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        class="border border-white/10 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-white/40"
                       >
-                        <path d="M7 17 17 7M17 7H8m9 0v9" />
-                      </svg>
-                    </div>
-                    <p class="text-sm leading-6 opacity-80 mb-6">{example.description}</p>
-                    <div class="mt-auto flex flex-wrap gap-2">
-                      {example.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-white/8 text-white/50"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </a>
               </BlurIn>
             ))}
           </div>
 
-          <div class="mt-16 text-center">
-            <BlurIn delay={0.3}>
-              <SmartLink
-                href="/docs/getting-started/quick-start"
-                class="inline-block btn bg-white text-black font-bold pt-5 pb-5 pl-6 pr-6 rounded-[20px] hover:scale-[0.98] transition-transform duration-100"
-              >
+          <div class="mt-14">
+            <BlurIn delay={0.25}>
+              <PrimaryButton href="/docs/getting-started/quick-start">
                 Read the quick start
-              </SmartLink>
+              </PrimaryButton>
             </BlurIn>
           </div>
         </div>

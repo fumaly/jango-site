@@ -62,7 +62,7 @@ export function SpotlightCard({
   return (
     <div class={`relative overflow-hidden ${className}`} {...handlers}>
       <div
-        class="spotlight-overlay pointer-events-none absolute inset- transition-opacity duration-120 ease-in-out"
+        class="spotlight-overlay pointer-events-none absolute inset-0 transition-opacity duration-300 ease-in-out"
         style={{ opacity: '0' }}
       />
       {children}

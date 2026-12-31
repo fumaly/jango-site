@@ -19,7 +19,8 @@ import { DOC_MENU_ITEMS } from '../lib/nav';
  * bug. Reproduced and verified against a minimal two-page app.
  */
 export default function RootLayout({ children, url }: Props) {
-  const isDocs = (url ?? '/').replace(/\/$/, '').startsWith('/docs');
+  const currentUrl = typeof url === 'string' ? url : '/';
+  const isDocs = currentUrl.replace(/\/$/, '').startsWith('/docs');
 
   // The outer element stays constant across routes; only the branch inside
   // changes, so navigation never swaps the root structure (see the note
@@ -27,7 +28,7 @@ export default function RootLayout({ children, url }: Props) {
   return (
     <div class="min-h-screen flex flex-col bg-bg">
       {isDocs ? (
-        <DocsShell url={url ?? '/docs'}>{children}</DocsShell>
+        <DocsShell url={currentUrl || '/docs'}>{children}</DocsShell>
       ) : (
         children
       )}
@@ -36,8 +37,8 @@ export default function RootLayout({ children, url }: Props) {
 }
 
 /**
- * The docs chrome — the nextjs.org-style reading experience: slim header,
- * breadcrumb bar with search, guide sidebar, content column, footer.
+ * The docs chrome: compact utility bar, guide index, reading column and
+ * footer. It stays visually separate from the marketing hero.
  */
 function DocsShell({ children, url }: { children: Props['children']; url: string }) {
   const sidebarOpen = state(false);
@@ -67,11 +68,12 @@ function DocsShell({ children, url }: { children: Props['children']; url: string
     <div class="contents">
       <Header menuItems={DOC_MENU_ITEMS} activeId="docs" variant="menu" />
 
-      <div class="sticky top-0 z-40 bg-[#0b0b0b]/90 backdrop-blur-md border-b border-white/10">
+      <div class="sticky top-0 z-40 bg-[var(--color-surface)]/95 backdrop-blur-md border-b border-white/10">
         <div class="mx-auto max-w-[1440px] px-5 lg:px-8 h-16 flex items-center gap-4">
           <button
             class="lg:hidden flex items-center gap-2 text-sm font-semibold"
             aria-label="Toggle navigation"
+            aria-expanded={sidebarOpen.value ? 'true' : 'false'}
             onClick={() => {
               sidebarOpen.value = !sidebarOpen.value;
             }}
@@ -101,7 +103,7 @@ function DocsShell({ children, url }: { children: Props['children']; url: string
           </div>
 
           <button
-            class="ml-auto flex items-center gap-2.5 px-4 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 transition-colors text-sm text-white/60"
+            class="ml-auto flex items-center gap-2.5 border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/55 transition-colors hover:border-[var(--primary-color)] hover:text-[var(--primary-color)]"
             onClick={() => {
               searchOpen.value = true;
             }}
@@ -118,7 +120,7 @@ function DocsShell({ children, url }: { children: Props['children']; url: string
               <path d="m20 20-3.5-3.5" />
             </svg>
             <span class="hidden sm:inline">Search documentation…</span>
-            <span class="hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded border border-white/20">
+            <span class="hidden border border-white/20 px-1.5 py-0.5 font-mono text-[9px] sm:inline">
               ⌘K
             </span>
           </button>
@@ -141,9 +143,30 @@ function DocsShell({ children, url }: { children: Props['children']; url: string
           >
             <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" />
             <div
-              class="absolute left-0 top-0 bottom-0 w-[300px] bg-[#0e0e0e] border-r border-white/10 overflow-y-auto px-4 py-4"
+              class="absolute left-0 top-0 bottom-0 w-[300px] bg-[var(--color-surface)] border-r border-white/10 overflow-y-auto px-4 py-4"
               onClick={(e: MouseEvent) => e.stopPropagation()}
             >
+              <div class="mb-4 flex items-center justify-between border-b border-white/10 px-2 pb-4">
+                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+                  Navigation
+                </span>
+                <button
+                  type="button"
+                  aria-label="Close navigation"
+                  class="grid h-8 w-8 place-items-center border border-white/12 text-white/60 transition-colors hover:border-[var(--primary-color)] hover:text-[var(--primary-color)]"
+                  onClick={() => (sidebarOpen.value = false)}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    class="h-4 w-4"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
               <DocsSidebar
                 activeSlug={activeSlug}
                 onNavigate={() => (sidebarOpen.value = false)}

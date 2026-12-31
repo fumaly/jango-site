@@ -1,12 +1,5 @@
-import { onMount, state } from 'jango-web';
+import { state } from 'jango-web';
 import { tokenize } from '../../lib/highlight';
-
-/**
- * Port of the marketing `StaticCodeEditor`, showing real Jango code in the
- * tabs instead of NestJS samples. The syntax highlighting renders token spans
- * instead of setting innerHTML, which keeps the sample honest under Jango's
- * no-raw-HTML rules.
- */
 
 const FILES = ['App', 'Page', 'Loader'] as const;
 
@@ -61,53 +54,42 @@ export function StaticCodeEditor() {
     });
   };
 
-  onMount(() => {});
-
-  const code = CODE[activeTab.value];
-  const lines = tokenize(code);
+  const lines = tokenize(CODE[activeTab.value]);
 
   return (
-    <div class="border-16 border-[rgba(255,255,255,0.15)] rounded-[24px] w-[140%] xl:w-[65vw] relative">
-      <div class="outer-border" />
-      <div class="absolute w-full h-full flex justify-center items-center">
-        <div
-          class="absolute w-[40%] h-[25%] rotate-320 bg-gradient-to-r from-[#ea2845] to-[#f47a87]
-            left-0 top-[20%] scale-x-200 perspective-500 perspective-origin-top-left
-            rounded-[24px] filter blur-2xl
-            animate-blob"
-        />
-      </div>
-      <div class="relative z-10 rounded-[6px] overflow-hidden">
-        <div class="flex font-semibold bg-[#1A1A1A] border-b border-[rgba(255,255,255,0.1)] px-10 py-6">
-          {FILES.map((file) => (
-            <div
-              key={file}
-              onClick={() => (activeTab.value = file)}
-              class={`px-4 py-1 cursor-pointer ${
-                file === activeTab.value
-                  ? 'text-white'
-                  : 'text-[rgba(255,255,255,0.25)]'
-              }`}
-            >
-              {`${file}.tsx`}
-            </div>
-          ))}
-          <div class="ml-auto">
-            <button class="copy-btn" onClick={copyCode}>
-              {copied.value ? 'Copied!' : 'Copy'}
-            </button>
-          </div>
-        </div>
-        <div class="font-mono font-light flex bg-[#181818] py-18 pl-18 relative overflow-hidden">
-          <div class="absolute top-[-25%] left-1/2 rounded-full transform -translate-x-1/2 w-[50%] h-[50%] opacity-5 bg-[radial-gradient(circle,_#fff,_transparent)] blur-lg" />
-          <div class="text-right mr-2 select-none text-[#5A5A5A] w-[20px]">
-            {lines.map((_, idx) => (
-              <div key={idx} class="h-10 leading-10">
-                {idx + 1}
-              </div>
+    <div class="corner-frame relative w-full">
+      <div class="border border-white/12 bg-[#08110d]">
+        <div class="flex items-center border-b border-white/10 bg-[#0b1811]">
+          <span class="hidden border-r border-white/10 px-4 py-4 font-mono text-[9px] uppercase tracking-[0.18em] text-white/35 sm:block">
+            src
+          </span>
+          <div class="flex min-w-0 flex-1 items-center overflow-x-auto">
+            {FILES.map((file) => (
+              <button
+                key={file}
+                onClick={() => (activeTab.value = file)}
+                class={`shrink-0 border-r border-white/10 px-3 py-4 font-mono text-[10px] tracking-[0.08em] transition-colors sm:px-4 ${
+                  file === activeTab.value
+                    ? 'bg-[var(--primary-color)] text-[var(--color-ink)]'
+                    : 'text-white/35 hover:text-white/80'
+                }`}
+              >
+                {`${file}.tsx`}
+              </button>
             ))}
           </div>
-          <pre class="flex-1 outline-none whitespace-pre overflow-x-auto px-2 leading-10 pb-40 m-0">
+          <button class="copy-btn m-2 shrink-0" onClick={copyCode}>
+            {copied.value ? 'Copied' : 'Copy'}
+          </button>
+        </div>
+
+        <div class="relative flex overflow-hidden p-4 sm:p-6">
+          <div class="mr-4 hidden w-5 shrink-0 select-none text-right font-mono text-[10px] leading-7 text-white/20 sm:block">
+            {lines.map((_, idx) => (
+              <div key={idx}>{idx + 1}</div>
+            ))}
+          </div>
+          <pre class="m-0 min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-[10.5px] font-light leading-7 sm:text-[12px]">
             {lines.map((tokens, li) => (
               <div key={li}>
                 {tokens.map((t, ti) => (
@@ -120,15 +102,16 @@ export function StaticCodeEditor() {
             ))}
           </pre>
         </div>
+
+        <div class="flex items-center justify-between border-t border-white/10 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/30">
+          <span>TSX / jango-web</span>
+          <span>read-only</span>
+        </div>
       </div>
-      <div
-        class="absolute bottom-0 left-[-21px] right-[-30px] bg-gradient-to-t from-[var(--color-bg)] to-transparent
-        z-[10] w-[calc(100%+60px)] h-[300px] translate-y-7 pointer-events-none"
-      />
-      <div
-        class="absolute right-[-100px] top-[-50px] bottom-[-500px] bg-gradient-to-l from-[var(--color-bg)] to-transparent
-        z-[10] w-[300px] translate-y-7 pointer-events-none"
-      />
+      <div class="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-white/30">
+        <span>Fig. 04 / component model</span>
+        <span>UTF-8</span>
+      </div>
     </div>
   );
 }

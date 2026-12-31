@@ -1,18 +1,11 @@
 import { state } from 'jango-web';
-import { BlurIn, ScaleOnScroll, ScrollReveal } from '../animations/reveal';
+import { BlurIn, ScrollReveal } from '../animations/reveal';
 import { CountUp } from '../animations/count-up';
-import { Orb } from '../backgrounds/decor';
 import { PrimaryButton, SecondaryButton } from '../buttons/buttons';
-import { useMountEffect } from '../../lib/mount';
 import { SectionSubheading } from '../domain/section-subheading';
-import { FeatureCards } from '../domain/feature-cards';
 import { StaticCodeEditor } from '../domain/static-code-editor';
 import { ServiceCard, StackedCards } from '../domain/stacked-cards';
-import { LettersReveal, TemplateFan } from '../domain/template-fan';
-import { LogoLoop, AnimatedArrow } from '../misc/logo-loop';
-import { SmartLink } from '../smart-link';
-import Aurora from '../backgrounds/aurora';
-import NoiseOverlay from '../backgrounds/noise-overlay';
+import { TemplateFan } from '../domain/template-fan';
 
 /* ------------------------------------------------------------------ */
 /* Brands                                                              */
@@ -22,96 +15,80 @@ const TECH_LOGOS = [
   {
     label: 'Node.js',
     href: 'https://nodejs.org',
-    path: 'M11.998 24c-.321 0-.635-.084-.914-.247L8.146 22.18c-.435-.243-.223-.33-.08-.38.58-.2.699-.245 1.321-.596.065-.036.15-.023.217.017l1.733.976c.082.046.197.046.272 0l6.762-3.83c.082-.046.133-.138.133-.23V7.913c0-.095-.051-.185-.135-.232l-6.758-3.827c-.081-.047-.188-.047-.27 0L5.176 7.683c-.084.046-.136.139-.136.231v7.657c0 .093.052.183.136.229l1.85 1.047c1.004.496 1.617-.087 1.617-.665V8.542c0-.096.078-.173.174-.173h.868c.095 0 .173.077.173.173v7.639c0 1.303-.72 2.05-1.971 2.05-.385 0-.688 0-1.535-.41l-1.771-.995a1.8 1.8 0 0 1-.914-1.575V7.915c0-.649.357-1.254.914-1.573l6.763-3.834a1.86 1.86 0 0 1 1.83 0l6.761 3.834a1.8 1.8 0 0 1 .915 1.573v7.657c0 .647-.354 1.252-.915 1.574l-6.761 3.829a1.85 1.85 0 0 1-.916.245z',
+    path:
+      'M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z',
   },
   {
     label: 'TypeScript',
     href: 'https://www.typescriptlang.org',
-    path: 'M1.125 9.1v5.406h1.406V9.1zm7.813 0v5.406h1.406V9.1zm-3.906 0v5.406h1.406V9.1zM0 9.1v5.406h1.125V9.1zm11.719 0v5.406h1.406V9.1zm3.906 0v5.406h1.406V9.1zM15.531 9.1v5.406h1.406V9.1zM23.156 12.75v1.75h1.406v-1.75zM23.156 10.906v1.406h1.406v-1.406zM23.156 9.062v1.406h1.406V9.063zM21.375 9.1v3.5h1.406V9.1zM19.594 9.1v1.75h1.406V9.1zm-3.719 0v1.75h1.406V9.1zm1.875 0v1.75h1.406V9.1zM17.75 12.75v1.406h1.406V12.75zM21.281 12.75v1.406h1.406V12.75zM3.031 9.062v1.406h1.406V9.063zM1.125 7.219v1.406h1.406V7.219zm3.844 0v1.406h1.406V7.219zM11.688 7.2v1.425h1.406V7.2zM15.5 7.2v1.425h1.406V7.2zM0 5.4v1.406h1.125V5.4zm3.875 0v1.406h1.406V5.4zm3.875 0v1.406h1.406V5.4zm3.875 0v1.406h1.406V5.4zm3.875 0v1.406h1.406V5.4zm3.875 0v1.406h1.406V5.4zM4.969 3.6v1.425h1.406V3.6zm3.844 0v1.425h1.406V3.6zm3.844 0v1.425h1.406V3.6zm3.844 0v1.425h1.406V3.6z',
+    path:
+      'M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z',
   },
   {
     label: 'esbuild',
     href: 'https://esbuild.github.io',
-    path: 'M12 1.5 2.5 12 12 22.5l9.5-10.5L12 1.5zm0 4L7 12l5 6.5 5-6.5-5-6.5z',
+    path:
+      'M12 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0zM6.718 5.282L13.436 12l-6.718 6.718-2.036-2.036L9.364 12 4.682 7.318zm7.2 0L20.636 12l-6.718 6.718-2.036-2.036L16.564 12l-4.682-4.682z',
   },
   {
     label: 'Vitest',
     href: 'https://vitest.dev',
-    path: 'M12 2 2 12.5l10 9.5 10-9.5L12 2zm0 4.5 6 6.5-6 6.5-6-6.5 6-6.5z',
+    path:
+      'M11.545 23.3a.613.613 0 0 1-.895.197L.252 15.936A.61.61 0 0 1 0 15.439V6.325c0-.502.569-.792.975-.497l6.358 4.624c.594.433 1.432.25 1.793-.39L14.393.7a.62.62 0 0 1 .535-.314h8.455a.613.613 0 0 1 .537.916z',
   },
   {
     label: 'npm',
     href: 'https://www.npmjs.com',
-    path: 'M0 7.322l2.638-.68v9.614l3.742-.982V5.644l2.598.68V2.52L0 4.912v2.41zM11.67 13.67l2.595.68V6.42l-2.596.68v6.57zm0-9.374l2.596-.68V.552L11.67 1.23v3.066zM15.837 17.044l2.597.68V4.13l-2.597.68v12.234zM19.273 4.637v12.253L24 18.113V8.766l-2.257-.591v-3.26l-2.47.722z',
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com',
-    path: 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+    path:
+      'M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z',
   },
   {
     label: 'pnpm',
     href: 'https://pnpm.io',
-    path: 'M12 2 2 12h4v10h6V12h4L12 2zm10 10-2-2v10h2V12z',
+    path:
+      'M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM2 2h3.5v3.5H2zm8.25 0h3.498v3.5H10.25zm8.25 0H22v3.5h-3.5zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zm2 2H22v3.5h-3.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z',
   },
   {
-    label: 'MIT License',
-    href: 'https://opensource.org/license/mit',
-    path: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-4 6h2v7H8V9zm6 0h2v7h-2V9z',
-  },
-  {
-    label: 'WebGL',
-    href: 'https://www.khronos.org/webgl',
-    path: 'M2 4v16h20V4H2zm2 2h16v12H4V6zm5 2 6 4-6 4V8z',
+    label: 'GitHub',
+    href: 'https://github.com',
+    path:
+      'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
   },
   {
     label: 'Biome',
     href: 'https://biomejs.dev',
-    path: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12z',
+    path:
+      'm12 1.608-5.346 9.259a12.069 12.069 0 0 1 6.326-.219l1.807.426-1.7 7.208-1.809-.427c-2.224-.524-4.361.644-5.264 2.507l-1.672-.809c1.276-2.636 4.284-4.232 7.364-3.505l.847-3.592A10.211 10.211 0 0 0 0 22.392h24L12 1.608Z',
   },
 ];
 
 export function BrandsSection() {
-  const hoveredIndex = state<number | null>(null);
-
   return (
-    <div class="container relative lg:text-center">
-      <div class="sm:p-0 px-5">
-        <SectionSubheading>Powered by the open ecosystem</SectionSubheading>
+    <div class="w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-t border-white/10 pt-5">
+        <span class="eyebrow">Powered by / open ecosystem</span>
+        <span class="eyebrow text-white/30">08 tools / zero lock-in</span>
       </div>
-      <div class="md:hidden">
-        <LogoLoop logos={TECH_LOGOS} speed={40} />
-      </div>
-      <div class="hidden md:grid lg:grid-cols-5 md:grid-cols-4 pt-20 xl:gap-x-40 md:gap-x-25 xl:gap-y-25 md:gap-y-20 p-5 place-items-center">
-        {TECH_LOGOS.map((logo, index) => (
-          <BlurIn key={logo.label} delay={0.1 + index * 0.1} duration={0.8}>
-            <a
-              href={logo.href}
-              target="_blank"
-              class="flex justify-center transition-all"
-              onMouseEnter={() => (hoveredIndex.value = index)}
-              onMouseLeave={() => (hoveredIndex.value = null)}
-              style={{
-                filter:
-                  hoveredIndex.value === null
-                    ? 'none'
-                    : hoveredIndex.value === index
-                      ? 'none'
-                      : 'blur(4px) opacity(0.45)',
-                transition: 'filter 0.3s ease-in-out',
-              }}
-              rel="noreferrer"
+      <div class="mt-4 grid grid-cols-2 border-l border-t border-white/10 sm:grid-cols-4 xl:grid-cols-8">
+        {TECH_LOGOS.map((logo) => (
+          <a
+            href={logo.href}
+            target="_blank"
+            rel="noreferrer"
+            class="group flex flex-col items-start gap-4 border-b border-r border-white/10 px-4 py-5 transition-colors hover:bg-white/[0.035] sm:px-5 sm:py-6"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              role="img"
+              aria-label={logo.label}
+              class="h-7 w-7 fill-white/45 text-white/45 transition-colors group-hover:fill-[var(--primary-color)] group-hover:text-[var(--primary-color)]"
             >
-              <svg
-                viewBox="0 0 24 24"
-                role="img"
-                aria-label={logo.label}
-                class="lg:h-[80px] h-[52px] w-auto fill-current text-white"
-              >
-                <path d={logo.path} />
-              </svg>
-            </a>
-          </BlurIn>
+              <path d={logo.path} />
+            </svg>
+            <span class="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35 transition-colors group-hover:text-white/80">
+              {logo.label}
+            </span>
+          </a>
         ))}
       </div>
     </div>
@@ -123,31 +100,34 @@ export function BrandsSection() {
 /* ------------------------------------------------------------------ */
 
 /**
- * Jango's own tooling, in place of the NestJS commercial products:
- * the framework runtime, the jango CLI and create-jango-app.
+ * Jango's own tooling: the framework runtime, the CLI and the scaffolder.
  */
 export function ProductsSection() {
   return (
     <>
-      <LettersReveal subComponent={
-        <div class="relative centered text-center flex items-center flex-col">
-          <h4 class="text-sm font-mono opacity-80 max-w-2xl leading-8 font-light p-10">
-            Jango ships its own compiler, renderer, router and dev server —
+      <div class="mx-auto w-full max-w-[1440px] px-5 pt-24 sm:px-8 lg:px-10">
+        <div class="grid gap-6 border-t border-white/10 pt-6 lg:grid-cols-[1fr_0.6fr] lg:items-end">
+          <div>
+            <SectionSubheading index="03">Products</SectionSubheading>
+            <h2 class="max-w-3xl font-display text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-5xl">
+              The runtime is the toolchain.
+            </h2>
+          </div>
+          <p class="max-w-md font-mono text-[12px] font-light leading-6 text-[var(--color-muted)] lg:justify-self-end">
+            Jango ships its own compiler, renderer, router and dev server,
             assembled into one runtime with a single esbuild dependency.
             Explore the tools that power every Jango app.
-          </h4>
+          </p>
         </div>
-      }>
-        No React. No Vite. No problem.
-      </LettersReveal>
-      <div class="absolute inset-0 top-0 left-0 right-0 bottom-0 pointer-events-none" />
+      </div>
       <StackedCards
         cards={[
           <ServiceCard
+            index="01 / RUNTIME"
             title="Jango runtime"
             description="JSX components, fine-grained reactivity, SSR and hydration in one dependency-free runtime."
             href="/docs/getting-started/introduction"
-            colors={['#4e242a', '#44161e', '#3a1016']}
+            colors={['#153826', '#102a1c', '#091810']}
             screenshot={<TerminalShot title="jango-web" lines={[
               '$ npm i jango-web',
               'added 1 package (esbuild) in 2s',
@@ -173,10 +153,11 @@ export function ProductsSection() {
             ]}
           />,
           <ServiceCard
+            index="02 / CLI"
             title="jango CLI"
             description="Dev server, production builds, route inspection and upgrade tooling — one binary."
             href="/docs/api/cli"
-            colors={['#424242', '#868686', '#707070']}
+            colors={['#20352a', '#2d4d3d', '#0b1812']}
             screenshot={<TerminalShot title="jango" lines={[
               '$ jango routes',
               '/                  page',
@@ -204,16 +185,17 @@ export function ProductsSection() {
             ]}
           />,
           <ServiceCard
+            index="03 / SCAFFOLD"
             title="create-jango-app"
             description="Scaffold a project from the official templates: minimal, dashboard, blog or forms."
             href="/templates"
-            colors={['#111111', '#202020', '#111']}
+            colors={['#0d1c14', '#152b1f', '#07110c']}
             screenshot={<TerminalShot title="create-jango-app" lines={[
               '$ npm create jango-app@latest my-app',
               '✔ template › minimal',
               '✔ installed 1 dependency',
               '$ cd my-app && npm run dev',
-              'jango dev ready on http://localhost:3000',
+              'jango dev ready on localhost:3000',
             ]} />}
             cardItems={[
               {
@@ -240,28 +222,26 @@ export function ProductsSection() {
 }
 
 /**
- * Small SVG terminal used as the product screenshot. Rendered inline as
- * Jango VNodes (no images required).
+ * Terminal-style product screenshot rendered as Jango VNodes (no images).
  */
 export function TerminalShot({ title, lines }: { title: string; lines: string[] }) {
   return (
-    <div
-      class="rounded-tl-[12px] rounded-tr-[12px] overflow-hidden border border-white/10 bg-[#0d0d0d]"
-      style={{ aspectRatio: '16 / 9' }}
-    >
-      <div class="flex items-center gap-2 px-4 py-2.5 bg-[#161616] border-b border-white/10">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-        <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-        <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-        <span class="ml-3 font-mono text-[10px] text-white/50">{title}</span>
+    <div class="min-h-[180px] overflow-hidden border border-white/12 bg-[#07110c]">
+      <div class="flex items-center justify-between border-b border-white/10 bg-[#0b1811] px-4 py-2.5">
+        <span class="font-mono text-[8px] uppercase tracking-[0.12em] text-white/45 sm:text-[9px] sm:tracking-[0.16em]">
+          {title}
+        </span>
+        <span class="shrink-0 font-mono text-[8px] uppercase tracking-[0.12em] text-[var(--primary-color)] sm:text-[9px] sm:tracking-[0.16em]">
+          shell / live
+        </span>
       </div>
-      <div class="p-4 font-mono text-[10px] sm:text-[11px] leading-5 text-left">
+      <div class="p-3 text-left font-mono text-[9px] leading-4 sm:p-4 sm:text-[11px] sm:leading-5">
         {lines.map((line, i) => (
           <div
             key={i}
             class={
               line.startsWith('$')
-                ? 'text-white/90'
+                ? 'text-[var(--primary-color)]'
                 : 'text-white/45'
             }
           >
@@ -300,15 +280,15 @@ const ENTERPRISE_CARDS = [
 
 export function EnterpriseSection({ className = '' }: { className?: string }) {
   return (
-    <div class={`relative z-10 bg-bg ${className}`}>
+    <div class={`relative z-10 bg-[var(--color-paper)] text-[var(--color-ink)] paper-grid ${className}`}>
       <div class="flex justify-center">
         <div class="container relative md:px-0 px-5">
           <div class="grid md:grid-cols-[60%_10%_30%] sm:grid-cols-[60%_5%_35%] grid-rows-[auto] gap-0">
             <div>
-              <SectionSubheading>Open source, production ready</SectionSubheading>
+              <SectionSubheading index="04" tone="light">Open source, production ready</SectionSubheading>
               <ScrollReveal
                 ElementTag="h2"
-                class="font-medium md:text-5xl sm:text-3xl text-4xl mb-4 md:leading-14 sm:leading-10 leading-12"
+                className="mb-4 max-w-[18ch] font-display text-4xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-3xl md:text-5xl"
                 enableBlur
               >
                 A framework you can hold entirely in your head
@@ -316,7 +296,7 @@ export function EnterpriseSection({ className = '' }: { className?: string }) {
             </div>
             <span></span>
             <ScrollReveal
-              class="font-mono text-sm opacity-90 leading-6 font-light sm:pt-10 pt-4"
+              className="font-mono text-sm leading-6 font-light text-[var(--color-ink)]/65 sm:pt-10 pt-4"
               ElementTag="p"
               enableBlur
             >
@@ -330,7 +310,7 @@ export function EnterpriseSection({ className = '' }: { className?: string }) {
       </div>
       <div class="flex justify-center">
         <div class="container relative md:px-0 px-5">
-          <div class="card-responsive grid lg:grid-cols-3 grid-cols-2 gap-0 mt-20">
+          <div class="mt-16 grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-3">
             {ENTERPRISE_CARDS.map((card, index) => (
               <BlurIn
                 key={index}
@@ -339,19 +319,17 @@ export function EnterpriseSection({ className = '' }: { className?: string }) {
                 distance={10}
                 className="enterprise-card"
               >
-                <div class="flex flex-col relative text-white flex-start h-full sm:justify-center sm:flex-start relative lg:aspect-[4/3] min-h-[200px] w-full max-w-full md:px-16 md:py-8 px-8 py-12">
-                  <div class="mb-8 text-white/70">
-                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                      <path
-                        d="M10.6694 8.00016V12.0002H6.66938V8.00016H10.6694ZM4.00271 5.3335V14.6668H13.3361V5.3335H4.00271ZM17.3361 5.3335H28.0027V8.00016H17.3361V5.3335ZM17.3361 14.6668H28.0027V17.3335H17.3361V14.6668ZM17.3361 24.0002H28.0027V26.6668H17.3361V24.0002ZM14.2789 21.6096L12.3932 19.724L8.00271 24.1146L5.61218 21.724L3.72656 23.6096L8.00271 27.8858L14.2789 21.6096Z"
-                        fill="white"
-                      />
-                    </svg>
+                  <div class="relative flex h-full min-h-[220px] w-full max-w-full flex-col justify-between px-8 py-8 text-[var(--color-ink)] md:px-10">
+                    <div class="flex items-start justify-between">
+                      <span class="font-display text-3xl font-medium leading-none tracking-[-0.06em]">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span class="font-mono text-sm text-[var(--color-ink)]/30">+</span>
+                    </div>
+                    <h3 class="mt-10 text-left text-base font-medium leading-snug m-0 xl:text-xl">
+                      {card.title}
+                    </h3>
                   </div>
-                  <h3 class="text-left font-medium xl:text-lg text-md m-0 mb-1">
-                    {card.title}
-                  </h3>
-                </div>
               </BlurIn>
             ))}
           </div>
@@ -376,19 +354,25 @@ export function SyntaxSection({ className = '' }: { className?: string }) {
   return (
     <div class={`flex justify-center ${className}`}>
       <div class="container relative md:px-0 sm:px-8 px-5">
-        <div class="grid grid-rows-[auto] md:grid-cols-[40%_10%_50%] grid-cols-[100%_100%] md:gap-0 gap-16">
-          <div>
-            <SectionSubheading>Syntax</SectionSubheading>
+        <div class="grid grid-rows-[auto] md:grid-cols-[36%_10%_54%] grid-cols-[100%_100%] md:gap-0 gap-14">
+          <div class="md:sticky md:top-28 md:self-start">
+            <SectionSubheading index="05">Syntax</SectionSubheading>
             <ScrollReveal
               ElementTag="h2"
-              class="font-medium lg:text-5xl md:text-4xl sm:text-5xl text-[2.75rem] mb-8 lg:leading-14 sm:leading-12 leading-12"
+              className="font-display font-medium lg:text-5xl md:text-4xl sm:text-5xl text-[2.75rem] mb-6 lg:leading-[1.02] sm:leading-12 leading-12 tracking-[-0.04em]"
               enableBlur
             >
-              Build your app with the most elegant and intuitive syntax.
+              Small API. No ceremony.
             </ScrollReveal>
             <BlurIn>
-              <SecondaryButton href="/docs/getting-started/quick-start" class="mt-10">
-                Official documentation
+              <p class="font-mono text-[11px] font-light leading-6 text-[var(--color-muted)] sm:text-[12px]">
+                component(), state(), effect(). A route is a file, a server
+                action is a function. The framework stays out of the way.
+              </p>
+            </BlurIn>
+            <BlurIn>
+              <SecondaryButton href="/docs/getting-started/quick-start" className="mt-8">
+                Read the syntax guide
               </SecondaryButton>
             </BlurIn>
           </div>
@@ -408,36 +392,39 @@ export function SyntaxSection({ className = '' }: { className?: string }) {
 
 export function TemplatesSection({ className = '' }: { className?: string }) {
   return (
-    <div class={`flex justify-center overflow-hidden pt-35 ${className}`}>
-      <div class="container relative centered justify-center items-center flex flex-col">
+    <div class={`mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10 ${className}`}>
+      <div class="border-t border-white/10 pt-12">
+        <div class="grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
+          <div>
+            <SectionSubheading index="06">Templates</SectionSubheading>
+            <ScrollReveal
+              ElementTag="h2"
+              className="max-w-3xl font-display text-4xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-6xl lg:text-7xl"
+              enableBlur
+            >
+              Start from a template. Keep the source.
+            </ScrollReveal>
+          </div>
+          <div>
+            <ScrollReveal
+              className="max-w-md font-mono text-[11px] font-light leading-6 text-[var(--color-muted)] sm:text-[12px]"
+              ElementTag="p"
+              enableBlur
+            >
+              Four official starters, generated by create-jango-app and
+              type-checked against the published package in CI. No hidden
+              generator layer after scaffolding.
+            </ScrollReveal>
+          </div>
+        </div>
+
         <TemplateFan />
-        <SectionSubheading>Templates</SectionSubheading>
-        <ScrollReveal
-          ElementTag="h2"
-          class="font-medium xl:text-9xl lg:text-8xl sm:text-7xl text-[2.75rem] text-center leading-[1.1] md:px-0 px-4"
-          enableBlur
-        >
-          Start from a template
-        </ScrollReveal>
-        <ScrollReveal
-          class="font-mono text-sm opacity-70 leading-6 font-light pt-10 max-w-xl text-center md:px-0 px-4"
-          ElementTag="p"
-          enableBlur
-        >
-          Four official templates — minimal, dashboard, blog and forms —
-          scaffold a project that type-checks, builds and hydrates out of the
-          box.
-        </ScrollReveal>
-        <BlurIn class="mt-20 flex sm:space-x-5 justify-center sm:flex-row flex-col items-center space-y-4 sm:space-y-0" duration={0.5}>
-          <PrimaryButton href="/templates">Browse templates</PrimaryButton>
-          <SmartLink href="/docs/getting-started/quick-start">
-            <span class="btn bg-white/10 border border-white/20 rounded-[20px] text-white font-bold pt-5 pb-5 pl-5 pr-5 inline-flex items-center hover:scale-[0.98] transition-transform duration-100 active:scale-[0.95] sm:text-base text-[0.95rem]">
-              <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5.14v14l11-7-11-7z" />
-              </svg>
-              <span>Read the quick start</span>
-            </span>
-          </SmartLink>
+
+        <BlurIn className="mt-12 flex flex-col items-start gap-3 sm:flex-row sm:items-center" duration={0.5}>
+          <PrimaryButton href="/templates">Browse all templates</PrimaryButton>
+          <SecondaryButton href="/docs/getting-started/quick-start">
+            Read the quick start
+          </SecondaryButton>
         </BlurIn>
       </div>
     </div>
@@ -460,73 +447,60 @@ export function StatsSection({
   className?: string;
 }) {
   return (
-    <div
-      class={`flex justify-center relative lg:py-30 md:py-20 sm:py-16 py-12 sm:px-8 px-12 rounded-[32px] ${className}`}
-    >
-      <ScaleOnScroll class="absolute inset-0 z-0 top-0 bottom-0 left-0 right-0 pointer-events-none">
-        <div class="bg-gradient-to-r from-[#050303] via-[#780f20] to-[#050303] absolute inset-0 z-0 top-0 bottom-0 left-0 right-0 sm:rounded-[32px] rounded-[16px] overflow-hidden">
-          <Aurora />
-          <NoiseOverlay />
-        </div>
-      </ScaleOnScroll>
-      <div class="container relative z-10">
-        <div class="grid lg:grid-cols-[60%_30%] grid-rows-[auto] md:gap-0 gap-8">
-          <div class="centered text-left lg:pt-30 lg:pb-40 sm:pt-8 sm:pb-12 pb-4 pt-4 flex flex-col">
-            <BlurIn delay={0.1}>
-              <h3 class="md:text-7xl sm:text-6xl text-5xl leading-[1.1] font-medium sm:max-w-4xl max-w-full">
-                Small core. <br />
-                Serious engineering.
-              </h3>
-            </BlurIn>
+    <div class={`mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10 ${className}`}>
+      <div class="corner-frame overflow-hidden bg-[var(--primary-color)] text-[var(--color-ink)]">
+        <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
+          <div class="border-b border-[var(--color-ink)]/20 p-7 sm:p-10 lg:border-b-0 lg:border-r lg:p-14">
+            <div class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink)]/55">
+              <span>07</span>
+              <span class="h-px w-10 bg-[var(--color-ink)]/30" />
+              <span>Runtime ledger</span>
+            </div>
+            <h2 class="mt-8 font-display text-5xl font-medium leading-[0.95] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
+              Small core.
+              <br />
+              Serious engineering.
+            </h2>
+            <p class="mt-8 max-w-sm font-mono text-[11px] leading-6 text-[var(--color-ink)]/60">
+              Numbers from the current package and test suite. No badges, no
+              synthetic benchmarks &mdash; just what ships.
+            </p>
           </div>
-          <div class="relative flex flex-col">
-            <BlurIn delay={0.2}>
-              <div class="flex flex-col">
-                <span class="xl:text-[160px] sm:text-[100px] text-[60px] font-medium leading-[1.2]">
-                  <CountUp
-                    to={stats ? stats.typescriptShare : 0}
-                    from={0}
-                    duration={1}
-                    separator=","
-                  />
-                  %
-                </span>
-                <span class="font-mono text-xs font-light">TypeScript</span>
-              </div>
-            </BlurIn>
-            <div class="flex flex-row mt-20">
-              <BlurIn delay={0.1}>
-                <div class="flex flex-col text-left flex-grow-1">
-                  <span class="text-5xl font-medium">
-                    <CountUp
-                      to={stats ? stats.testsCount : 0}
-                      from={0}
-                      duration={1}
-                      separator=","
-                    />
-                  </span>
-                  <span class="font-mono text-xs leading-6 font-light mt-2">
-                    Test cases
-                  </span>
-                </div>
-              </BlurIn>
-              <BlurIn delay={0.2}>
-                <div class="flex flex-col ml-20 text-left flex-grow-1">
-                  <span class="text-5xl font-medium">
-                    <CountUp
-                      to={stats ? stats.runtimeDeps : 0}
-                      from={0}
-                      duration={1}
-                      separator=","
-                    />
-                  </span>
-                  <span class="font-mono text-xs leading-6 font-light mt-2">
-                    Runtime dependencies
-                  </span>
-                </div>
-              </BlurIn>
+
+          <div class="grid grid-cols-2">
+            <div class="col-span-2 border-b border-[var(--color-ink)]/20 p-7 sm:p-10">
+              <span class="block font-display text-[5.5rem] font-medium leading-none tracking-[-0.07em] sm:text-[7rem]">
+                <CountUp to={stats ? stats.typescriptShare : 0} from={0} duration={1} separator="," />
+                <span class="align-top text-3xl sm:text-4xl">%</span>
+              </span>
+              <span class="mt-3 block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]/55">
+                TypeScript
+              </span>
+            </div>
+
+            <div class="border-r border-[var(--color-ink)]/20 p-7 sm:p-10">
+              <span class="block font-display text-4xl font-medium leading-none tracking-[-0.05em] sm:text-5xl">
+                <CountUp to={stats ? stats.testsCount : 0} from={0} duration={1} separator="," />
+              </span>
+              <span class="mt-3 block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]/55">
+                Test cases
+              </span>
+            </div>
+
+            <div class="p-7 sm:p-10">
+              <span class="block font-display text-4xl font-medium leading-none tracking-[-0.05em] sm:text-5xl">
+                <CountUp to={stats ? stats.runtimeDeps : 0} from={0} duration={1} separator="," />
+              </span>
+              <span class="mt-3 block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]/55">
+                Runtime dep.
+              </span>
             </div>
           </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-ink)]/20 px-7 py-4 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--color-ink)]/50 sm:px-10">
+          <span>Measured against jango-web 0.4.0</span>
+          <span>Updated from repo metadata</span>
         </div>
       </div>
     </div>
@@ -562,102 +536,107 @@ const PRINCIPLES = [
 
 export function TestimonialsSection() {
   const active = state(0);
-
-  useMountEffect(() => {
-    const interval = setInterval(() => {
-      active.value = (active.value + 1) % PRINCIPLES.length;
-    }, 9000);
-    return () => clearInterval(interval);
-  });
+  const current = PRINCIPLES[active.value] ?? PRINCIPLES[0];
 
   return (
-    <div class="w-full relative flex items-center justify-center text-left sm:my-80 my-40 sm:pb-0 pb-6 mx-0">
-      <div class="absolute top-0 left-0 right-0 bottom-0 z-0">
-        <div class="absolute top-[-30%] right-0 bottom-0 z-0 w-[1000px] h-[1000px]">
-          <Orb class="w-full h-full" />
-          <div
-            class="absolute left-0 right-0 bottom-0 h-full pointer-events-none z-10"
-            style={{
-              background:
-                'linear-gradient(to top right, #050303 40%, transparent 55%, transparent)',
-            }}
-          />
-        </div>
-      </div>
-      <div class="container md:px-0 sm:px-8 px-5">
-        <SectionSubheading>Design principles</SectionSubheading>
-        <BlurIn duration={0.8} delay={0.15} distance={20}>
-          <h3 class="font-medium md:text-8xl sm:text-7xl text-[3rem] text-left leading-[1.1] max-w-5xl">
-            Opinionated where it matters
-          </h3>
-        </BlurIn>
-        <div class="flex flex-col mb-10 md:mt-40 mt-[7.5rem] relative w-full">
-          <BlurIn duration={0.8} delay={0.3} distance={20}>
-            <span class="text-[130px] leading-[20px] block ml-[-5px]">“</span>
-          </BlurIn>
-          <div class="relative md:h-[250px] sm:h-[300px] h-[420px]">
-            {PRINCIPLES.map((p, idx) => (
-              <div
-                class="absolute top-0 left-0 right-0 transition duration-1000"
-                key={idx}
-                style={{
-                  opacity: idx === active.value ? 1 : 0,
-                  transform:
-                    idx === active.value
-                      ? 'translate(0, 0)'
-                      : 'translate(20px, 0)',
-                  filter: idx === active.value ? 'blur(0px)' : 'blur(4px)',
-                  zIndex: idx === active.value ? 10 : 0,
+    <section class="relative mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
+      <div class="grid gap-12 border-t border-white/10 pt-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:pt-16">
+        <div>
+          <SectionSubheading index="08">Design principles</SectionSubheading>
+          <h2 class="max-w-xl font-display text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-5xl">
+            Opinionated where it matters.
+          </h2>
+          <p class="mt-5 max-w-md font-mono text-[11px] font-light leading-6 text-[var(--color-muted)] sm:text-[12px]">
+            The decisions are documented, testable and visible in the source.
+            Pick one to read the reasoning.
+          </p>
+
+          <div class="mt-10 flex flex-col">
+            {PRINCIPLES.map((principle, index) => (
+              <button
+                key={principle.author}
+                type="button"
+                class={`group grid grid-cols-[34px_1fr_24px] items-center gap-3 border-b border-white/10 py-4 text-left transition-colors ${
+                  active.value === index ? 'text-white' : 'text-white/45 hover:text-white/80'
+                }`}
+                onClick={() => {
+                  active.value = index;
                 }}
+                aria-pressed={active.value === index}
               >
-                <p class="md:text-xl text-[1.1rem] leading-8 text-left max-w-5xl lg:min-h-[205px] md:min-h-[255px] min-h-[280px]">
-                  {p.text}
-                </p>
-                <div class="flex items-center gap-4 sm:mt-4 mt-16 justify-between max-w-5xl md:flex-row flex-col">
-                  <div>
-                    <div class="relative rounded-[60px] bg-gradient-to-br from-[#959595] to-[#1d1b1b]">
-                      <div class="absolute top-[1px] left-[1px] right-[1px] bottom-[1px] bg-[var(--color-bg)] rounded-[60px]" />
-                      <div class="relative z-10 py-5 pr-16 pl-28">
-                        <div class="absolute p-6 sm:w-[88px] top-0 bottom-0 left-0 aspect-square rounded-full border border-solid border-[rgba(255,255,255,0.2)] flex items-center justify-center">
-                          <span class="font-mono text-lg text-white/80">“</span>
-                        </div>
-                        <div class="flex flex-col text-left sm:pl-0 pl-6">
-                          <span class="text-lg leading-[1.6]">{p.author}</span>
-                          <span class="text-sm text-[rgba(255,255,255,0.5)] font-mono font-light">
-                            {p.title}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="text-sm text-[rgba(255,255,255,0.75)] font-mono font-light tracking-[0.5em] flex items-center gap-2 flex-row relative z-[15] md:mt-0 mt-4">
-                    <span
-                      class="p-4 opacity-50 hover:opacity-100 transition-opacity cursor-pointer mr-2"
-                      onClick={() => {
-                        active.value =
-                          (active.value - 1 + PRINCIPLES.length) % PRINCIPLES.length;
-                      }}
-                    >
-                      <AnimatedArrow width={40} reverse />
-                    </span>
-                    <span>
-                      {`${active.value + 1} / ${PRINCIPLES.length}`}
-                    </span>
-                    <span
-                      class="p-4 opacity-50 hover:opacity-100 transition-opacity cursor-pointer"
-                      onClick={() => {
-                        active.value = (active.value + 1) % PRINCIPLES.length;
-                      }}
-                    >
-                      <AnimatedArrow width={40} />
-                    </span>
-                  </div>
-                </div>
-              </div>
+                <span
+                  class={`font-mono text-[10px] tracking-[0.16em] ${
+                    active.value === index
+                      ? 'text-[var(--primary-color)]'
+                      : 'text-white/25'
+                  }`}
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em]">
+                  {principle.author}
+                </span>
+                <span
+                  class={`grid h-5 w-5 place-items-center border text-[9px] ${
+                    active.value === index
+                      ? 'border-[var(--primary-color)] bg-[var(--primary-color)] text-[var(--color-ink)]'
+                      : 'border-white/15 text-transparent'
+                  }`}
+                >
+                  +
+                </span>
+              </button>
             ))}
           </div>
         </div>
+
+        <div class="relative flex min-h-[420px] flex-col border border-white/12 bg-[var(--color-surface)] p-7 sm:p-10 lg:min-h-[500px] lg:p-12">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <span class="eyebrow">Excerpt / source</span>
+            <span class="font-mono text-[10px] text-white/30">
+              {String(active.value + 1).padStart(2, '0')} / {String(PRINCIPLES.length).padStart(2, '0')}
+            </span>
+          </div>
+
+          <blockquote class="mt-10 max-w-2xl font-serif text-[1.9rem] leading-[1.16] text-white sm:text-[2.35rem] lg:mt-16">
+            &ldquo;{current.text}&rdquo;
+          </blockquote>
+
+          <div class="mt-auto flex flex-wrap items-end justify-between gap-6 border-t border-white/10 pt-6">
+            <div>
+              <span class="block font-mono text-xs uppercase tracking-[0.14em] text-white/80">
+                {current.author}
+              </span>
+              <span class="mt-1 block font-mono text-[10px] text-white/35">
+                {current.title}
+              </span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button
+                type="button"
+                aria-label="Previous principle"
+                class="grid h-9 w-9 place-items-center border border-white/12 font-mono text-xs text-white/50 transition-colors hover:border-[var(--primary-color)] hover:text-[var(--primary-color)]"
+                onClick={() => {
+                  active.value =
+                    (active.value - 1 + PRINCIPLES.length) % PRINCIPLES.length;
+                }}
+              >
+                &lt;-
+              </button>
+              <button
+                type="button"
+                aria-label="Next principle"
+                class="grid h-9 w-9 place-items-center border border-white/12 font-mono text-xs text-white/50 transition-colors hover:border-[var(--primary-color)] hover:text-[var(--primary-color)]"
+                onClick={() => {
+                  active.value = (active.value + 1) % PRINCIPLES.length;
+                }}
+              >
+                -&gt;
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

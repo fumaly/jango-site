@@ -1,11 +1,5 @@
 import type { Props } from 'jango-web';
 
-/**
- * Ports of the marketing buttons. All three share the same trick: a blurred
- * glow circle follows the cursor inside the button. Jango does not expose
- * refs, so the handlers locate the glow span through the event target.
- */
-
 interface ButtonProps {
   children: Props['children'];
   href?: string;
@@ -19,24 +13,48 @@ interface ButtonProps {
   'aria-label'?: string;
 }
 
-function glowHandlers() {
-  return {
-    onMouseMove: (e: MouseEvent) => {
-      const el = e.currentTarget as HTMLElement;
-      const glow = el.querySelector<HTMLElement>('.btn-glow');
-      if (!glow) return;
-      const rect = el.getBoundingClientRect();
-      glow.style.left = `${e.clientX - rect.left}px`;
-      glow.style.top = `${e.clientY - rect.top}px`;
-      glow.style.opacity = '1';
-    },
-    onMouseLeave: (e: MouseEvent) => {
-      const el = e.currentTarget as HTMLElement;
-      const glow = el.querySelector<HTMLElement>('.btn-glow');
-      if (!glow) return;
-      glow.style.opacity = '0';
-    },
-  };
+const base =
+  'group relative inline-flex items-center justify-center gap-2 border font-mono uppercase tracking-[0.16em] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary-color)]';
+
+function sizeClass(size: ButtonProps['size']) {
+  return size === 'small'
+    ? 'px-4 py-3 text-[10px]'
+    : 'px-6 py-4 text-[11px]';
+}
+
+function Trigger({
+  href,
+  target,
+  type,
+  className,
+  ariaLabel,
+  children,
+}: {
+  href?: string;
+  target?: string;
+  type: 'button' | 'submit';
+  className: string;
+  ariaLabel?: string;
+  children: Props['children'];
+}) {
+  if (href) {
+    return (
+      <a
+        href={href}
+        target={target}
+        rel={target === '_blank' ? 'noreferrer' : undefined}
+        class={className}
+        aria-label={ariaLabel}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <button type={type} class={className} aria-label={ariaLabel}>
+      {children}
+    </button>
+  );
 }
 
 export function PrimaryButton({
@@ -48,57 +66,21 @@ export function PrimaryButton({
   size = 'medium',
   disabled = false,
   inline = true,
-  radius = '20px',
   'aria-label': ariaLabel,
 }: ButtonProps) {
-  const classes = `btn bg-white rounded text-black font-bold hover:cursor-pointer
-          ${
-            size === 'medium'
-              ? 'pt-5 pb-5 pl-5 pr-5 sm:text-base text-[0.95rem] '
-              : 'pt-4 pb-4 pl-4 pr-4 sm:text-[15px] text-[0.90rem]'
-          } appearance-none isolate inset-0 overflow-hidden relative
-          hover:scale-[0.98] transition-transform duration-100 active:scale-[0.95]
-         ${className} ${
-           disabled ? 'opacity-50 cursor-not-allowed pointer-events-none scale-[0.95]' : ''
-         }`;
-
-  const content = (
-    <>
-      <span>{children}</span>
-      <span
-        class="btn-glow absolute rounded-full pointer-events-none w-20 h-20
-            bg-[var(--primary-color)] z-10
-            transform -translate-x-1/2 -translate-y-1/2
-            filter blur-lg mix-blend-lighten
-            top-[-9999px] left-[-9999px] opacity-0 transition-opacity duration-300"
-      />
-    </>
-  );
-
-  const style = { borderRadius: radius };
+  const classes = `${base} ${sizeClass(size)} rounded-[2px] border-[var(--primary-color)] bg-[var(--primary-color)] font-semibold text-[var(--color-ink)] hover:-translate-y-0.5 hover:bg-[#e6ff9b] ${
+    inline ? '' : 'w-full'
+  } ${className} ${
+    disabled ? 'pointer-events-none scale-[0.98] opacity-50' : ''
+  }`;
 
   return (
-    <div
-      class={`relative overflow-hidden ${inline ? 'inline-flex' : 'flex'}`}
-      style={style}
-    >
-      {href ? (
-        <a
-          href={href}
-          class={classes}
-          style={style}
-          target={target}
-          aria-label={ariaLabel}
-          {...glowHandlers()}
-        >
-          {content}
-        </a>
-      ) : (
-        <button type={type} class={classes} style={style} aria-label={ariaLabel} {...glowHandlers()}>
-          {content}
-        </button>
-      )}
-    </div>
+    <Trigger href={href} target={target} type={type} className={classes} ariaLabel={ariaLabel}>
+      {children}
+      <span aria-hidden="true" class="text-sm leading-none transition-transform duration-200 group-hover:translate-x-0.5">
+        -&gt;
+      </span>
+    </Trigger>
   );
 }
 
@@ -106,32 +88,24 @@ export function SecondaryButton({
   children,
   href = '#',
   className = '',
+  size = 'medium',
+  'aria-label': ariaLabel,
 }: {
   children: Props['children'];
   href?: string;
   className?: string;
+  size?: 'small' | 'medium';
+  'aria-label'?: string;
 }) {
+  const classes = `${base} ${sizeClass(size)} rounded-[2px] border-white/15 bg-white/[0.03] text-[var(--color-text)] hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] ${className}`;
+
   return (
-    <div class="relative inline-flex overflow-hidden">
-      <a
-        href={href}
-        class={`btn bg-[#1e1c1c] rounded text-white font-bold
-          pt-5 pb-5 pl-5 pr-5 rounded-[20px] inset-0 overflow-hidden relative
-          hover:scale-[0.98] transition-transform duration-100
-          active:scale-[0.95] sm:text-base text-[0.95rem]
-         ${className}`}
-        {...glowHandlers()}
-      >
-        <span>{children}</span>
-        <span
-          class="btn-glow absolute rounded-full pointer-events-none w-20 h-20
-            bg-[grey] z-10
-            transform -translate-x-1/2 -translate-y-1/2
-            filter blur-lg mix-blend-darken
-            top-[-9999px] left-[-9999px] opacity-0 transition-opacity duration-300"
-        />
-      </a>
-    </div>
+    <Trigger href={href} type="button" className={classes} ariaLabel={ariaLabel}>
+      {children}
+      <span aria-hidden="true" class="text-sm leading-none transition-transform duration-200 group-hover:translate-x-0.5">
+        -&gt;
+      </span>
+    </Trigger>
   );
 }
 
@@ -145,40 +119,13 @@ export function TransparentButton({
   inline = true,
   'aria-label': ariaLabel,
 }: ButtonProps) {
-  const classes = `btn bg-white/10 border border-white/20 rounded text-white font-bold hover:cursor-pointer
-          ${
-            size === 'medium'
-              ? 'pt-5 pb-5 pl-5 pr-5 sm:text-base text-[0.95rem] '
-              : 'pt-4 pb-4 pl-4 pr-4 sm:text-[15px] text-[0.90rem]'
-          } rounded-[20px] inset-0 overflow-hidden relative
-          hover:scale-[0.98] transition-transform duration-100
-          active:scale-[0.95] sm:text-base text-[0.95rem]
-         ${className}`;
-
-  const content = (
-    <>
-      <span class="flex items-center">{children}</span>
-      <span
-        class="btn-glow absolute rounded-full pointer-events-none w-5 h-5
-            bg-[var(--primary-color)] z-10
-            transform -translate-x-1/2 -translate-y-1/2
-            filter blur-lg mix-blend-lighten
-            opacity-0 transition-opacity duration-300"
-      />
-    </>
-  );
+  const classes = `${base} ${sizeClass(size)} rounded-[2px] border-white/20 bg-transparent text-[var(--color-text)] hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] ${
+    inline ? '' : 'w-full'
+  } ${className}`;
 
   return (
-    <div class={`relative ${inline ? 'inline-flex' : 'flex'} overflow-hidden`}>
-      {href ? (
-        <a href={href} class={classes} target={target} aria-label={ariaLabel} {...glowHandlers()}>
-          {content}
-        </a>
-      ) : (
-        <button type={type} class={classes} aria-label={ariaLabel} {...glowHandlers()}>
-          {content}
-        </button>
-      )}
-    </div>
+    <Trigger href={href} target={target} type={type} className={classes} ariaLabel={ariaLabel}>
+      {children}
+    </Trigger>
   );
 }
