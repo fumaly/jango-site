@@ -1,6 +1,12 @@
-# Self-hosting checklist
+# Deploying to Node.js hosting
 
 Jango apps are ordinary Node.js processes. This page collects what you need beyond the build itself.
+The `node` deploy target validates the build and prints the run instructions:
+
+```bash
+npx jango build --target node
+npx jango deploy --target node
+```
 
 ## 1. Build once, run anywhere
 
@@ -59,8 +65,14 @@ The server shuts down gracefully on SIGTERM/SIGINT (stops accepting, closes sock
 - Static file resolution rejects path traversal and symlinks outside the served root.
 - Set a Content-Security-Policy with `security.csp: true` if your app can run without inline event attributes; Jango emits a per-request nonce for its own scripts.
 
-## 6. Not supported in v0.2.0
+## 6. Streaming
 
-- Edge runtimes (Cloudflare Workers, Vercel Edge, Deno Deploy): the server uses Node.js APIs.
+Set `server.streaming: true` in `jango.config.ts` to stream page HTML as it renders. The Node server
+pipes the stream to the socket; without the option the document is buffered before it is sent.
+
+## 7. Not included
+
+- Edge runtimes: use the [Cloudflare Workers](./cloudflare-workers.md) or
+  [Cloudflare Pages](./cloudflare-pages.md) adapters, which bundle the handler for `workerd`.
 - Progressive hydration of streamed responses.
 - Database, secret management or deployment orchestration built into Jango.

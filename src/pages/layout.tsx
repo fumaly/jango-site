@@ -1,10 +1,12 @@
 import { state, type Props } from 'jango-web';
 import { Header } from '../components/domain/header';
 import { Footer } from '../components/domain/footer';
-import { DocsSidebar, DocsSearch } from '../components/docs/docs-ui';
+import { DocsSidebar, DocsSidebarDrawer, DocsSearch } from '../components/docs/docs-ui';
 import { SmartLink } from '../components/smart-link';
 import { useMountEffect } from '../lib/mount';
 import { DOC_MENU_ITEMS } from '../lib/nav';
+import { DOCS_INDEX_SLUG, docsSlugFromPath, isDocsPath, pathnameOf } from '../lib/route-path';
+import { DOC_PAGES } from '../content/docs.generated';
 
 /**
  * The single root layout shared by every route.
@@ -19,15 +21,15 @@ import { DOC_MENU_ITEMS } from '../lib/nav';
  * bug. Reproduced and verified against a minimal two-page app.
  */
 export default function RootLayout({ children, url }: Props) {
-  const isDocs = (url ?? '/').replace(/\/$/, '').startsWith('/docs');
+  const pathname = pathnameOf(url instanceof URL || typeof url === 'string' ? url : undefined);
 
   // The outer element stays constant across routes; only the branch inside
   // changes, so navigation never swaps the root structure (see the note
   // above).
   return (
     <div class="min-h-screen flex flex-col bg-bg">
-      {isDocs ? (
-        <DocsShell url={url ?? '/docs'}>{children}</DocsShell>
+      {isDocsPath(pathname) ? (
+        <DocsShell pathname={pathname}>{children}</DocsShell>
       ) : (
         children
       )}
@@ -36,12 +38,19 @@ export default function RootLayout({ children, url }: Props) {
 }
 
 /**
- * The docs chrome — the nextjs.org-style reading experience: slim header,
+ * The docs chrome — the nextjs.org-style reading experience: header,
  * breadcrumb bar with search, guide sidebar, content column, footer.
+ *
+ * Desktop keeps the marketing header above the breadcrumb bar. On mobile that
+ * header would stack a second, taller navigation panel on top of the docs
+ * bar, so the docs bar becomes the single compact header: menu, logo, search.
  */
-function DocsShell({ children, url }: { children: Props['children']; url: string }) {
+function DocsShell({ children, pathname }: { children: Props['children']; pathname: string }) {
   const sidebarOpen = state(false);
   const searchOpen = state(false);
+
+  const activeSlug = docsSlugFromPath(pathname) || DOCS_INDEX_SLUG;
+  const activePage = DOC_PAGES.find((page) => page.slug === activeSlug);
 
   useMountEffect(() => {
     const openSearch = () => {
@@ -51,43 +60,38 @@ function DocsShell({ children, url }: { children: Props['children']; url: string
     return () => window.removeEventListener('jango:open-search', openSearch);
   });
 
-  let activeSlug = 'getting-started/introduction';
-  try {
-    const pathname = new URL(url).pathname.replace(/\/$/, '');
-    if (pathname.startsWith('/docs/')) {
-      activeSlug = pathname.slice('/docs/'.length);
-    } else if (pathname === '/docs') {
-      activeSlug = 'getting-started/introduction';
-    }
-  } catch {
-    // keep the default
-  }
+  const closeSidebar = () => {
+    sidebarOpen.value = false;
+  };
 
   return (
     <div class="contents">
-      <Header menuItems={DOC_MENU_ITEMS} activeId="docs" variant="menu" />
+      <div class="hidden lg:block">
+        <Header menuItems={DOC_MENU_ITEMS} activeId="docs" variant="menu" />
+      </div>
 
       <div class="sticky top-0 z-40 bg-[#0b0b0b]/90 backdrop-blur-md border-b border-white/10">
-        <div class="mx-auto max-w-[1440px] px-5 lg:px-8 h-16 flex items-center gap-4">
+        <div class="mx-auto max-w-[1440px] px-4 lg:px-8 h-14 lg:h-16 flex items-center gap-3 lg:gap-4">
           <button
-            class="lg:hidden flex items-center gap-2 text-sm font-semibold"
-            aria-label="Toggle navigation"
+            class="lg:hidden -ml-1.5 inline-flex items-center justify-center w-10 h-10 rounded-lg text-white/75 hover:text-white hover:bg-white/5 transition-colors"
+            aria-label="Open the guide navigation"
+            aria-haspopup="dialog"
+            aria-controls="docs-sidebar"
             onClick={() => {
-              sidebarOpen.value = !sidebarOpen.value;
+              sidebarOpen.value = true;
             }}
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              class="w-5 h-5"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5">
               <path d="M3 6h18M3 12h18M3 18h18" />
             </svg>
           </button>
-          <span class="lg:hidden font-mono text-xs opacity-60 truncate">
-            /docs
+
+          <SmartLink href="/" class="lg:hidden flex items-center shrink-0" aria-label="Jango home">
+            <img src="/logo.svg" alt="Jango" class="h-5" />
+          </SmartLink>
+
+          <span class="lg:hidden font-mono text-xs uppercase tracking-widest opacity-50 truncate">
+            {activePage && activePage.section !== '' ? activePage.sectionTitle : 'Docs'}
           </span>
 
           <div class="hidden lg:flex items-center gap-2 font-mono text-xs text-white/50">
@@ -101,19 +105,13 @@ function DocsShell({ children, url }: { children: Props['children']; url: string
           </div>
 
           <button
-            class="ml-auto flex items-center gap-2.5 px-4 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 transition-colors text-sm text-white/60"
+            class="ml-auto inline-flex items-center gap-2.5 p-2.5 lg:px-4 lg:py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 transition-colors text-sm text-white/60"
             onClick={() => {
               searchOpen.value = true;
             }}
             aria-label="Search documentation"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              class="w-4 h-4"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
@@ -128,29 +126,15 @@ function DocsShell({ children, url }: { children: Props['children']; url: string
       <div class="flex-1 mx-auto w-full max-w-[1440px] px-0 flex">
         {/* Desktop sidebar */}
         <aside class="hidden lg:block w-[280px] shrink-0">
-          <div class="sticky top-16 h-[calc(100vh-64px)] overflow-y-auto px-5 border-r border-white/10">
-            <DocsSidebar activeSlug={activeSlug} />
+          <div
+            id="docs-sidebar-scroll"
+            class="sticky top-16 h-[calc(100vh-64px)] overflow-y-auto px-5 border-r border-white/10"
+          >
+            <DocsSidebar activeSlug={activeSlug} scrollContainerId="docs-sidebar-scroll" />
           </div>
         </aside>
 
-        {/* Mobile sidebar drawer */}
-        {sidebarOpen.value ? (
-          <div
-            class="lg:hidden fixed inset-0 z-[100]"
-            onClick={() => (sidebarOpen.value = false)}
-          >
-            <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" />
-            <div
-              class="absolute left-0 top-0 bottom-0 w-[300px] bg-[#0e0e0e] border-r border-white/10 overflow-y-auto px-4 py-4"
-              onClick={(e: MouseEvent) => e.stopPropagation()}
-            >
-              <DocsSidebar
-                activeSlug={activeSlug}
-                onNavigate={() => (sidebarOpen.value = false)}
-              />
-            </div>
-          </div>
-        ) : null}
+        {sidebarOpen.value ? <DocsSidebarDrawer activeSlug={activeSlug} onClose={closeSidebar} /> : null}
 
         {children}
       </div>

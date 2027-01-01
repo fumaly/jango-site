@@ -4,6 +4,7 @@ import { LineWaves } from '../backgrounds/decor';
 import NoiseOverlay from '../backgrounds/noise-overlay';
 import { FlashlightText } from '../effects/effects';
 import { SmartLink } from '../smart-link';
+import { DISCORD_SUPPORT_URL } from '../../lib/nav';
 
 /**
  * Port of the marketing `Footer`. The newsletter panel of the original is
@@ -143,6 +144,16 @@ export function Footer({ className = '' }: { className?: string }) {
                   Socials
                 </span>
                 <ul class="leading-9">
+                  <li>
+                    <a
+                      href={DISCORD_SUPPORT_URL}
+                      class="font-semibold hover:underline hover:underline-offset-4 hover:opacity-80"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Discord support
+                    </a>
+                  </li>
                   <li>
                     <a
                       href="https://github.com/fumaly/jango"

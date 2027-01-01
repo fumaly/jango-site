@@ -4,7 +4,6 @@ import { Footer } from '../components/domain/footer';
 import { SectionSubheading } from '../components/domain/section-subheading';
 import { StaticCodeEditor } from '../components/domain/static-code-editor';
 import { BlurIn, ScrollReveal } from '../components/animations/reveal';
-import { CountUp } from '../components/animations/count-up';
 import { PrimaryButton, SecondaryButton } from '../components/buttons/buttons';
 import { SmartLink } from '../components/smart-link';
 import { HOME_MENU_ITEMS } from '../lib/nav';
@@ -139,48 +138,10 @@ export default function Home() {
               </p>
             </BlurIn>
             <BlurIn delay={0.3}>
-              <SecondaryButton href="/docs/getting-started/quick-start" class="mt-10">
+              <SecondaryButton href="/docs/getting-started/quick-start" className="mt-10">
                 Read the docs
               </SecondaryButton>
             </BlurIn>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section class="mx-auto w-full max-w-[1280px] px-5 md:px-10 relative pt-24 pb-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 rounded-[24px] border border-white/10 overflow-hidden max-w-[1200px]">
-          <div class="bg-bg p-8 lg:p-10">
-            <div class="text-4xl lg:text-5xl font-medium">
-              <BlurIn>v0.4.0</BlurIn>
-            </div>
-            <div class="font-mono text-xs opacity-60 mt-3 uppercase tracking-widest">
-              Latest release
-            </div>
-          </div>
-          <div class="bg-bg p-8 lg:p-10">
-            <div class="text-4xl lg:text-5xl font-medium">
-              <CountUp to={1} duration={1.2} />
-            </div>
-            <div class="font-mono text-xs opacity-60 mt-3 uppercase tracking-widest">
-              Runtime dependencies
-            </div>
-          </div>
-          <div class="bg-bg p-8 lg:p-10">
-            <div class="text-4xl lg:text-5xl font-medium">
-              <CountUp to={93} duration={1.2} />%
-            </div>
-            <div class="font-mono text-xs opacity-60 mt-3 uppercase tracking-widest">
-              TypeScript
-            </div>
-          </div>
-          <div class="bg-bg p-8 lg:p-10">
-            <div class="text-4xl lg:text-5xl font-medium">
-              <CountUp to={422} duration={1.2} separator="," />
-            </div>
-            <div class="font-mono text-xs opacity-60 mt-3 uppercase tracking-widest">
-              Test cases
-            </div>
           </div>
         </div>
       </section>

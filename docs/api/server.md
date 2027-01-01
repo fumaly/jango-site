@@ -12,11 +12,12 @@ interface CreateServerOptions {
   host?: string; // default 'localhost'
   handler: (request: Request) => Promise<Response>;
   maxBodyBytes?: number; // default 1 MiB
+  trustProxy?: boolean; // honour X-Forwarded-Host/Proto; default false
 }
 
 interface JangoServer {
   listen(options?: { port?: number; host?: string }): Promise<ListenInfo>;
-  close(): Promise<void>;
+  close(options?: { timeout?: number }): Promise<void>;
   readonly listening: boolean;
   readonly port: number;
 }
@@ -39,7 +40,9 @@ const info = await server.listen();
 console.log(info.url);
 ```
 
-`close()` stops accepting connections, terminates keep-alive sockets and resolves (graceful shutdown).
+`close()` stops accepting connections, closes idle keep-alive sockets and resolves. With
+`close({ timeout })`, in-flight requests get up to `timeout` milliseconds to finish before their
+sockets are destroyed; the generated production server uses a 10 s grace period on SIGINT/SIGTERM.
 
 ## `createRequestHandler(options): RequestHandler`
 

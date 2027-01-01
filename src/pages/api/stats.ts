@@ -5,7 +5,7 @@
 
 const FALLBACK = {
   githubStars: 0,
-  latestRelease: 'v0.4.0',
+  latestRelease: 'v0.4.1',
   latestReleaseDate: '12/30/2026',
   monthlyDownloads: 'new',
   testsCount: 422,
@@ -37,7 +37,7 @@ export async function GET() {
   if (github.status === 'fulfilled' && typeof github.value?.stargazers_count === 'number') {
     stats.githubStars = github.value.stargazers_count;
   }
-  if (Array.isArray(releases.value) && releases.value[0]) {
+  if (releases.status === 'fulfilled' && Array.isArray(releases.value) && releases.value[0]) {
     const release = releases.value[0];
     stats.latestRelease = release.tag_name ?? FALLBACK.latestRelease;
     const published = new Date(release.published_at ?? release.created_at);

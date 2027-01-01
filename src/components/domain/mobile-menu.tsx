@@ -1,4 +1,7 @@
 import { useMountEffect } from '../../lib/mount';
+import { DiscordIcon } from '../icons';
+import { DISCORD_SUPPORT_URL } from '../../lib/nav';
+import { SmartLink } from '../smart-link';
 
 export interface MobileMenuItem {
   label: string;
@@ -18,37 +21,46 @@ export interface MobileMenuProps {
  */
 export function MobileMenu({ open, close, items }: MobileMenuProps) {
   useMountEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
     };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   });
 
   return (
     <div
-      class="fixed block lg:hidden left-0 top-0 w-full h-full bg-[#111111] z-50 flex flex-col flex-start p-8 justify-center"
+      class="fixed block lg:hidden left-0 top-0 w-full h-full bg-[#111111] z-50 flex flex-col justify-center overflow-y-auto p-6 sm:p-8"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
       style={{
         transform: open ? 'translateX(0)' : 'translateX(100%)',
         opacity: open ? '1' : '0',
-        transition: 'transform 0.25s ease-in-out, opacity 0.15s ease-in-out',
+        // `visibility` also removes the closed drawer from the tab order and
+        // the accessibility tree, which `opacity: 0` alone would not do.
+        visibility: open ? 'visible' : 'hidden',
+        transition:
+          'transform 0.25s ease-in-out, opacity 0.15s ease-in-out, visibility 0s linear 0.25s',
         pointerEvents: open ? 'auto' : 'none',
       }}
     >
       <button
-        class="absolute top-6 right-6 w-6 h-6 cursor-pointer bg-transparent border-none"
+        type="button"
+        class="absolute top-4 right-4 w-11 h-11 cursor-pointer bg-transparent border-none"
         aria-label="Close menu"
         onClick={close}
       >
         <div class="w-full h-[2px] bg-white rotate-45 absolute top-1/2 left-0" />
         <div class="w-full h-[2px] bg-white -rotate-45 absolute top-1/2 left-0" />
       </button>
-      <div class="flex flex-1" />
-      <div class="mb-6 flex flex-col flex-start uppercase text-4xl font-semibold">
+      <div class="flex flex-col uppercase text-[2rem] sm:text-4xl font-semibold">
         {items.map((item, index) => (
           <div key={item.href} class="mb-2">
-            <a
+            <SmartLink
               href={item.href}
               class="mobile-menu-link flex will-change-transform items-end"
+              onClick={close}
               style={{
                 animationDelay: `${index * 0.1}s`,
                 ...(open ? {} : { animation: 'none' }),
@@ -56,12 +68,21 @@ export function MobileMenu({ open, close, items }: MobileMenuProps) {
             >
               <span>{item.label}</span>
               <span class="ml-2 text-sm font-normal opacity-50">{index + 1}</span>
-            </a>
+            </SmartLink>
           </div>
         ))}
       </div>
-      <div class="flex flex-row flex-1 items-end opacity-100 justify-center">
+      <div class="mt-10 flex flex-row items-center justify-center opacity-100">
         <div class="flex items-center justify-center space-x-5">
+          <a
+            href={DISCORD_SUPPORT_URL}
+            target="_blank"
+            class="icon hover:opacity-60 transition-opacity"
+            rel="noreferrer"
+            aria-label="Discord support server"
+          >
+            <DiscordIcon class="w-5 h-5 fill-current color-text" />
+          </a>
           <a
             href="https://github.com/fumaly/jango"
             target="_blank"

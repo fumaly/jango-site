@@ -1,28 +1,26 @@
 import type { DocPage } from '../../content/docs.generated';
-import { DOC_PAGES } from '../../content/docs.generated';
 import { Markdown } from '../../lib/markdown';
-import { OnThisPage } from './docs-ui';
+import { MobileOnThisPage, OnThisPage } from './docs-ui';
 import { SmartLink } from '../smart-link';
 
 /**
  * The documentation article layout: breadcrumb, article column (markdown) and
- * the "On this page" TOC rail — mirroring the nextjs.org docs reading
- * experience.
+ * the "On this page" TOC rail.
+ *
+ * The single column is declared explicitly as `minmax(0, 1fr)` for mobile.
+ * An implicit grid track takes its max-content size from the widest child —
+ * a wide code block or the file-convention table — which used to push the
+ * article past the viewport and clip the text instead of scrolling it.
  */
 export function DocArticle({ page }: { page: DocPage }) {
-  const parent =
-    page.section === ''
-      ? null
-      : DOC_PAGES.find((p) => p.slug.startsWith(page.section + '/'));
-
   return (
     <div class="flex-1 min-w-0">
-      <div class="mx-auto max-w-[1440px] grid lg:grid-cols-[1fr_240px] gap-10 px-6 lg:px-12 xl:px-16">
-        <div class="min-w-0 max-w-[760px] mx-auto lg:mx-0 lg:mx-0">
+      <div class="mx-auto w-full max-w-[1440px] grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_240px] gap-10 px-4 sm:px-6 lg:px-12 xl:px-16">
+        <div class="min-w-0 w-full max-w-[760px] mx-auto lg:mx-0">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            class="flex items-center gap-2 font-mono text-xs text-white/45 pt-10 pb-2"
+            class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-white/45 pt-6 lg:pt-10 pb-2"
           >
             <SmartLink href="/" class="hover:text-white transition-colors">
               Jango
@@ -39,12 +37,14 @@ export function DocArticle({ page }: { page: DocPage }) {
             ) : null}
           </nav>
 
-          <div class="pb-16">
+          <MobileOnThisPage toc={page.toc} />
+
+          <div class="pb-12 lg:pb-16">
             <Markdown source={page.markdown} />
           </div>
 
           {/* Prev / next */}
-          <div class="grid sm:grid-cols-2 gap-4 pb-16">
+          <div class="grid sm:grid-cols-2 gap-4 pb-12 lg:pb-16">
             {page.prev ? (
               <SmartLink
                 href={`/docs/${page.prev.slug}`}
@@ -81,7 +81,6 @@ export function DocArticle({ page }: { page: DocPage }) {
           <OnThisPage toc={page.toc} slug={page.slug} />
         </div>
       </div>
-      {parent ? null : null}
     </div>
   );
 }

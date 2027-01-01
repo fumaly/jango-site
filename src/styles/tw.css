@@ -511,6 +511,55 @@ body {
   color: rgba(255, 255, 255, 0.75);
 }
 
+.docs-help-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 10px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.docs-help-card:hover {
+  background: rgba(88, 101, 242, 0.16);
+  border-color: rgba(88, 101, 242, 0.5);
+}
+
+/* Mobile guide drawer */
+.docs-drawer .docs-sidebar-heading {
+  padding: 14px 10px;
+  font-size: 12px;
+}
+
+.docs-drawer .docs-sidebar-link {
+  padding: 9px 12px;
+  font-size: 15px;
+}
+
+.docs-drawer .docs-help-card {
+  margin-top: 16px;
+}
+
+.docs-drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(88vw, 340px);
+  background: #0e0e0e;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 .toc-link {
   display: block;
   padding: 3px 0 3px 12px;
@@ -678,6 +727,85 @@ body {
 
 .docs-table tbody tr:hover td {
   background: rgba(255, 255, 255, 0.03);
+}
+
+/* Narrow screens: smaller type, tighter tables, code that scrolls in place */
+@media (max-width: 640px) {
+  .prose-jango {
+    font-size: 15px;
+    line-height: 26px;
+    overflow-wrap: break-word;
+  }
+
+  .prose-jango p {
+    margin: 12px 0;
+  }
+
+  .prose-jango h1 {
+    font-size: 30px;
+    margin: 4px 0 18px;
+  }
+
+  .prose-jango h2 {
+    font-size: 21px;
+    margin: 36px 0 14px;
+    scroll-margin-top: 88px;
+  }
+
+  .prose-jango h3 {
+    font-size: 17px;
+    margin: 26px 0 10px;
+    scroll-margin-top: 88px;
+  }
+
+  .prose-jango h4 {
+    scroll-margin-top: 88px;
+  }
+
+  .prose-jango ul,
+  .prose-jango ol {
+    padding-left: 20px;
+  }
+
+  .prose-jango blockquote {
+    padding-left: 14px;
+  }
+
+  .prose-jango pre {
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .code-block {
+    border-radius: 12px;
+    margin: 16px 0;
+  }
+
+  .code-block pre {
+    padding: 14px 12px;
+  }
+
+  .docs-table {
+    font-size: 13px;
+  }
+
+  .docs-table th,
+  .docs-table td {
+    padding: 8px 10px;
+  }
+
+  .search-overlay {
+    padding: 10vh 12px 12px;
+  }
+
+  .search-input {
+    font-size: 16px;
+    padding: 14px 16px;
+  }
+
+  .search-result {
+    padding: 10px 16px;
+  }
 }
 
 /* Syntax highlighting palette (GitHub-dark-ish, matching the marketing editor) */
