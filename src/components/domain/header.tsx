@@ -163,7 +163,7 @@ export function Header({
                       <svg
                         role="img"
                         viewBox="0 0 24 24"
-                        class="w-4 h-5 fill-current color-text"
+                        class="w-5 h-5 fill-current color-text"
                       >
                         <path d={NPM_PATH} />
                       </svg>
