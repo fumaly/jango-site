@@ -11,6 +11,7 @@ Jango is a full-stack JavaScript framework for building web applications. It is 
 - **A server runtime.** Middleware, cookies, signed sessions, JSON helpers, request body limits and CSRF protection are built in.
 - **A build system.** `jango dev` serves and rebuilds your app as you edit; `jango build` produces a self-contained production server bundle plus hashed client assets.
 - **A project generator.** `create-jango-app` and `jango create` scaffold a project from four templates (`minimal`, `dashboard`, `blog`, `forms`).
+- **Deployment adapters.** One production build, emitted for Vercel (Build Output API), Netlify Functions, Cloudflare Workers, Cloudflare Pages, Node.js servers and static hosting.
 
 ## What Jango is not
 
@@ -18,7 +19,7 @@ Jango is not a wrapper around another framework. React, Vue, Svelte, Next.js, Nu
 
 ## Should you use it?
 
-v0.4.0 implements every subsystem listed above in this repository. Unit, integration and end-to-end tests cover them, including an example application that exercises SSR, hydration, nested routing, loaders, actions and forms.
+v0.4.1 implements every subsystem listed above in this repository. Unit, integration and end-to-end tests cover them, including an example application that exercises SSR, hydration, nested routing, loaders, actions and forms.
 
 ## Limitations
 
@@ -26,7 +27,8 @@ Jango does not include:
 
 - Progressive hydration of streamed output: `renderToStream` emits a shell plus async-component boundaries, and hydration runs on the final DOM
 - In-place HMR with state preservation: the dev server rebuilds and reloads the page
-- Server components in the React sense, React Server Components, or an edge runtime target
+- Server components in the React sense, or React Server Components. Edge deployments use the
+  Cloudflare adapters, which bundle the Node handler for `workerd` with `nodejs_compat`
 - Concurrent rendering, Suspense in the React sense, portals, or refs
 - A CSS language, preprocessor, or CSS-in-JS: plain CSS files and inline style objects only
 - `dangerouslySetInnerHTML`: deliberately not supported; there is no raw HTML injection channel
@@ -38,3 +40,6 @@ These boundaries are documented and covered by the test suite.
 - [Installation](./installation.md)
 - [Quick start](./quick-start.md)
 - [Project structure](./project-structure.md)
+- [Migration guides](./migration.md)
+- [Deployment](../deployment/adapters.md)
+- [Testing](../development/testing.md)

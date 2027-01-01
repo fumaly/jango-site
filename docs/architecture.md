@@ -53,6 +53,26 @@ All compilation goes through esbuild with Jango's JSX configuration (`jsx: autom
 
 Guards ensure server-only modules (Node builtins, `jango-web/server`, API routes) can never enter the browser bundle.
 
+### Deployment adapters (`bundler/src/deploy`)
+
+`jango build --target <platform>` runs the same build and then hands the report to an adapter. The
+adapters never re-run the compiler or the bundler: they copy `dist/client`, bundle
+`dist/server/handler.js` (the request pipeline without the Node listener) with the platform's entry
+signature, and write the platform configuration. `jango deploy` adds platform detection and the
+deploy command; `jango preview` builds and serves the Node output locally.
+
+| Adapter              | Writes                                                                         |
+| -------------------- | ------------------------------------------------------------------------------ |
+| `node`               | nothing extra — `dist/server/entry.js` is the deployment                       |
+| `static`             | `dist/deploy/static` (prerendered through the real handler, plus `404.html`)   |
+| `vercel`             | `.vercel/output` (Build Output API v3: `config.json`, `static/`, `functions/`) |
+| `netlify`            | `netlify/functions/ssr.mjs`, `netlify.toml`                                    |
+| `cloudflare-workers` | `dist/deploy/cloudflare/worker.js`, `wrangler.toml`                            |
+| `cloudflare-pages`   | `dist/deploy/cloudflare-pages` (`_worker.js`, `_routes.json`, assets)          |
+
+`verifyBuildArtifacts` runs before any adapter: a build that omits the server entry, the handler
+bundle, the client manifest, a page chunk or a page stylesheet fails instead of reporting success.
+
 ## Release build (`scripts/build.mjs`)
 
 - bundles the public runtime entries (`index`, `server`, `jsx-runtime`, `jsx-dev-runtime`) in **one** esbuild invocation with code splitting, so all subpaths share one runtime instance (single VNode class identity);

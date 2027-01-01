@@ -23,7 +23,7 @@
     "node": "22.x"
   },
   "dependencies": {
-    "jango-web": "^0.4.0"
+    "jango-web": "^0.4.1"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.17",

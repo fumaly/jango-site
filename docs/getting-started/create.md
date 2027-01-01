@@ -96,7 +96,9 @@ my-app/
   "scripts": {
     "dev": "jango dev",
     "build": "jango build",
+    "preview": "jango preview",
     "start": "jango start",
+    "deploy": "jango deploy",
     "routes": "jango routes",
     "check": "jango check",
     "typecheck": "tsc --noEmit"

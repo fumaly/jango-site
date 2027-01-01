@@ -19,6 +19,8 @@ dist/
 └── server/
     ├── entry.js       # self-contained server bundle
     ├── entry.js.map
+    ├── handler.js     # platform-neutral fetch handler used by the adapters
+    ├── handler.js.map
     └── manifest.json  # route table
 ```
 
@@ -72,7 +74,25 @@ CMD ["node", "dist/server/entry.js"]
 
 (Build the image with a multi-stage stage that runs `jango build` first.)
 
+## Deployment targets
+
+The build output above is complete on its own for a Node.js host. For other platforms, `jango build
+--target <platform>` reuses the same build and adds the platform artifacts:
+
+| Target               | Adds                                                |
+| -------------------- | --------------------------------------------------- |
+| `node`               | nothing (validates `dist/server/entry.js`)          |
+| `static`             | prerendered HTML in `dist/deploy/static`            |
+| `vercel`             | `.vercel/output` (Build Output API v3)              |
+| `netlify`            | `netlify/functions/ssr.mjs`, `netlify.toml`         |
+| `cloudflare-workers` | `dist/deploy/cloudflare/worker.js`, `wrangler.toml` |
+| `cloudflare-pages`   | `dist/deploy/cloudflare-pages`                      |
+
+See [deployment adapters](./adapters.md) for the full comparison and platform guides.
+
 ## Platform notes
 
-- Jango targets Node.js (no edge runtimes).
-- Bind `JANGO_HOST=0.0.0.0` behind a reverse proxy, and proxy `X-Forwarded-*` headers at your proxy if needed.
+- Bind `JANGO_HOST=0.0.0.0` behind a reverse proxy, and proxy `X-Forwarded-*` headers at your proxy
+  if needed (`server.trustProxy: true`).
+- The generated server entry shuts down gracefully on SIGINT/SIGTERM: it stops accepting
+  connections, lets in-flight requests finish (10 s cap) and exits.

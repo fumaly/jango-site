@@ -1,6 +1,5 @@
 import { state } from 'jango-web';
 import { BlurIn, WordByWord } from '../animations/reveal';
-import { CountUp } from '../animations/count-up';
 import Aurora from '../backgrounds/aurora';
 import NoiseOverlay from '../backgrounds/noise-overlay';
 import { PrimaryButton, TransparentButton } from '../buttons/buttons';
@@ -8,6 +7,8 @@ import { ShineText, SpotlightCard } from '../effects/effects';
 import { SmartLink } from '../smart-link';
 import { SectionSubheading } from './section-subheading';
 import { MobileMenu, GITHUB_PATH, NPM_PATH } from './mobile-menu';
+import { DiscordIcon } from '../icons';
+import { DISCORD_SUPPORT_URL } from '../../lib/nav';
 
 export type MenuItem = {
   id: string;
@@ -15,15 +16,7 @@ export type MenuItem = {
   href: string;
 };
 
-export type HeaderStats = {
-  githubStars: number;
-  latestRelease: string;
-  latestReleaseDate: string;
-  monthlyDownloads: string;
-};
-
 export type HeaderProps = {
-  stats?: HeaderStats | null;
   heading?: string;
   subheading?: string;
   breadcrumb?: string;
@@ -42,7 +35,6 @@ export type HeaderProps = {
  * `menu` renders the nav panel alone for interior pages.
  */
 export function Header({
-  stats,
   menuItems,
   activeId,
   shrink = true,
@@ -55,16 +47,36 @@ export function Header({
   const hoveringTarget = state<string | null>(null);
   const mobileMenuOpen = state(false);
 
+  // The drawer overlays the page, so the page behind it must not scroll.
+  // Jango runs `onUpdate` hooks before the new props land, which makes a hook
+  // inside MobileMenu flip the lock one state behind; the owner of the state
+  // therefore applies the lock when it changes it.
+  const setMobileMenuOpen = (open: boolean) => {
+    mobileMenuOpen.value = open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    // Jango writes attributes on the first render only, so the trigger state is
+    // mirrored here: the drawer lives inside an animation wrapper that is not
+    // re-rendered when the state changes.
+    const trigger = document.getElementById('mobile-menu-trigger');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', String(open));
+      trigger
+        .querySelector('.mobile-menu-icon')
+        ?.classList.toggle('open', open);
+    }
+  };
+
   return (
-    <header class={`${variant === 'menu' ? '' : 'sm:p-10 p-4'}`}>
+    <header class={`${variant === 'menu' ? '' : 'sm:p-10 p-3'}`}>
       <div
-        class={`flex justify-center overflow-hidden relative pb-16 sm:rounded-[32px] rounded-[16px]
+        class={`flex justify-center overflow-hidden relative sm:rounded-[32px] rounded-[16px]
+          ${variant === 'menu' ? 'pb-4 sm:pb-16' : 'pb-16'}
           ${
             variant === 'menu'
               ? ''
               : shrink
-                ? 'xl:h-[91vh] min-h-[780px] xl:max-h-[920px]'
-                : 'xl:h-[85vh] min-h-[680px] xl:max-h-[920px]'
+                ? 'xl:h-[91vh] min-h-[620px] sm:min-h-[780px] xl:max-h-[920px]'
+                : 'xl:h-[85vh] min-h-[560px] sm:min-h-[680px] xl:max-h-[920px]'
           }`}
       >
         {background && variant !== 'menu' ? (
@@ -77,7 +89,7 @@ export function Header({
 
         <div class="mx-auto w-full max-w-[1280px] px-5 md:px-10 relative z-10 transition-opacity duration-500">
           <BlurIn delay={0.1}>
-            <div class="sm:rounded-[32px] rounded-[16px] xl:mt-16 lg:mt-10 mt-7 relative overflow-hidden">
+            <div class="sm:rounded-[32px] rounded-[16px] mt-4 sm:mt-7 lg:mt-10 xl:mt-16 relative overflow-hidden">
               <SpotlightCard>
                 <div class="nav-panel flex items-center p-5 bg-black/60 sm:rounded-[32px] rounded-[16px] justify-between lg:justify-start">
                   {variant === 'menu' ? (
@@ -118,6 +130,15 @@ export function Header({
 
                   <div class="lg:flex hidden justify-end space-x-5 items-center">
                     <a
+                      href={DISCORD_SUPPORT_URL}
+                      target="_blank"
+                      class="icon hover:opacity-60 transition-opacity"
+                      rel="noreferrer"
+                      aria-label="Discord support server"
+                    >
+                      <DiscordIcon class="w-5 h-5 fill-current color-text" />
+                    </a>
+                    <a
                       href="https://github.com/fumaly/jango"
                       target="_blank"
                       class="icon m-l-30 hover:opacity-60 transition-opacity"
@@ -150,17 +171,22 @@ export function Header({
                   </div>
 
                   <div class="lg:hidden flex justify-end items-center">
-                    <div
-                      class={`mobile-menu-icon relative w-6 h-5 cursor-pointer ${mobileMenuOpen.value ? 'open' : ''}`}
-                      onClick={() => {
-                        mobileMenuOpen.value = !mobileMenuOpen.value;
-                      }}
+                    <button
+                      type="button"
+                      id="mobile-menu-trigger"
+                      aria-label="Open menu"
+                      aria-expanded="false"
+                      aria-haspopup="dialog"
+                      class="p-3 -m-3 bg-transparent border-none cursor-pointer"
+                      onClick={() => setMobileMenuOpen(!mobileMenuOpen.value)}
                     >
-                      <div class="mobile-menu-icon-line">
-                        <div class="mobile-menu-icon-line-before" />
-                        <div class="mobile-menu-icon-line-after" />
+                      <div class="mobile-menu-icon relative w-6 h-5 cursor-pointer">
+                        <div class="mobile-menu-icon-line">
+                          <div class="mobile-menu-icon-line-before" />
+                          <div class="mobile-menu-icon-line-after" />
+                        </div>
                       </div>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </SpotlightCard>
@@ -168,7 +194,7 @@ export function Header({
           </BlurIn>
 
           {variant === 'full' && (
-            <div class="pt-[6.5rem] 2xl:pt-[7rem] flex flex-col items-start pb-40 max-w-[1200px]">
+            <div class="pt-16 sm:pt-[6.5rem] 2xl:pt-[7rem] flex flex-col items-start pb-12 sm:pb-40 max-w-[1200px]">
               {breadcrumb && (
                 <BlurIn>
                   <SectionSubheading>{breadcrumb}</SectionSubheading>
@@ -178,8 +204,8 @@ export function Header({
                 class={`
               ${
                 shrink
-                  ? 'lg:text-[5.5rem] lg:leading-[0.98] text-5xl md:text-7xl leading-[1.05]'
-                  : 'lg:text-[4rem] lg:leading-[1.15] text-4xl md:text-5xl leading-[1]'
+                  ? 'lg:text-[5.5rem] lg:leading-[0.98] md:text-7xl text-[2.6rem] leading-[1.1]'
+                  : 'lg:text-[4rem] lg:leading-[1.15] md:text-5xl text-[2.25rem] leading-[1.12]'
               } font-medium max-w-5xl self-start text-left`
               }
               >
@@ -192,7 +218,7 @@ export function Header({
               </BlurIn>
               <div class={`${shrink ? 'mt-12 2xl:mt-10' : 'mt-10'} flex gap-5 flex-wrap`}>
                 <BlurIn delay={0.7} distance={10}>
-                  <PrimaryButton href="/docs" class="mr-5">
+                  <PrimaryButton href="/docs" className="mr-5">
                     Get started
                   </PrimaryButton>
                 </BlurIn>
@@ -208,39 +234,11 @@ export function Header({
             </div>
           )}
         </div>
-
-        <div class="absolute right-20 bottom-[3.75rem] sm:leading-10 leading-8 font-mono sm:text-sm text-xs sm:text-right text-center">
-          {stats && (
-            <BlurIn distance={5} delay={0.25} threshold={0.05}>
-              <>
-                <p>
-                  <span class="opacity-70 mr-4">Github stars</span>
-                  <CountUp
-                    to={stats.githubStars}
-                    from={0}
-                    duration={2}
-                    separator=","
-                  />
-                </p>
-                <p>
-                  <span class="opacity-70 mr-4">Latest release</span>
-                  {`${stats.latestReleaseDate} / ${stats.latestRelease}`}
-                </p>
-                <p>
-                  <span class="opacity-70 mr-4">Monthly downloads</span>
-                  {stats.monthlyDownloads}
-                </p>
-              </>
-            </BlurIn>
-          )}
-        </div>
       </div>
 
       <MobileMenu
         open={mobileMenuOpen.value}
-        close={() => {
-          mobileMenuOpen.value = false;
-        }}
+        close={() => setMobileMenuOpen(false)}
         items={menuItems}
       />
     </header>

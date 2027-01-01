@@ -24,7 +24,26 @@ const SECTIONS = [
   { dir: 'concepts', title: 'Core Concepts' },
   { dir: 'api', title: 'API Reference' },
   { dir: 'deployment', title: 'Deployment' },
+  { dir: 'development', title: 'Development' },
 ];
+
+/**
+ * Reading order for sections where alphabetical order reads badly. Pages not
+ * listed keep their alphabetical position at the end of the section.
+ */
+const ORDER = {
+  deployment: [
+    'production-builds',
+    'adapters',
+    'vercel',
+    'netlify',
+    'cloudflare-workers',
+    'cloudflare-pages',
+    'static-hosting',
+    'self-hosting',
+  ],
+  development: ['testing', 'benchmarks'],
+};
 
 /** Standalone pages that render at the top level. */
 const STANDALONE = [
@@ -98,6 +117,14 @@ for (const section of SECTIONS) {
   let files = [];
   try {
     files = readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
+    const order = ORDER[section.dir];
+    if (order) {
+      const rank = (file) => {
+        const index = order.indexOf(file.replace(/\.md$/, ''));
+        return index === -1 ? order.length : index;
+      };
+      files.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+    }
   } catch {
     console.warn(`[docs] missing section folder: ${dir}`);
     continue;

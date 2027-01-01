@@ -59,7 +59,7 @@ export default function Templates() {
       />
 
       <main class="flex-1">
-        <div class="mx-auto max-w-[1100px] px-6 lg:px-10 pt-20 pb-24">
+        <div class="mx-auto max-w-[1100px] px-5 sm:px-6 lg:px-10 pt-10 sm:pt-20 pb-16 sm:pb-24">
           <SectionSubheading>Templates</SectionSubheading>
           <ScrollReveal
             ElementTag="h1"

@@ -14,7 +14,7 @@ export const metadata = {
  */
 export default function NotFound() {
   return (
-    <div class="relative h-[100vh] overflow-hidden flex justify-center">
+    <div class="relative min-h-[100svh] overflow-hidden flex justify-center">
       <div class="absolute inset-0 bg-gradient-to-r from-[#050303] via-[#8a2222] to-[#050303]" />
       <div class="absolute inset-0 bg-gradient-to-r from-[#050303] via-[#111] to-[#050303] opacity-0 animate-fade-in" />
       <div class="absolute inset-0 z-0 pointer-events-none">
@@ -27,7 +27,7 @@ export default function NotFound() {
             <BlurIn>404</BlurIn>
           </h1>
           <BlurIn delay={0.35}>
-            <p class="mt-16 sm:text-sm text-[0.8rem] font-light font-mono opacity-80 max-w-2xl sm:leading-[24px] leading-[22px] lg:p-0 px-8">
+            <p class="mt-10 sm:mt-16 sm:text-sm text-[0.8rem] font-light font-mono opacity-80 max-w-2xl sm:leading-[24px] leading-[22px] lg:p-0 px-8">
               This page could not be found — the route did not match any page
               or API route.
             </p>

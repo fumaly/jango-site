@@ -35,22 +35,33 @@ export default defineConfig({
 
 ## Options
 
-| Option                | Default                              | Description                             |
-| --------------------- | ------------------------------------ | --------------------------------------- |
-| `app.name`            | `"Jango Application"`                | Document title default                  |
-| `app.description`     | `""`                                 | Meta description                        |
-| `server.port`         | `3000`                               | Production port (`0` = ephemeral)       |
-| `server.host`         | `"localhost"`                        | Production host                         |
-| `dev.port`            | `server.port`                        | Dev server port                         |
-| `dev.host`            | `server.host`                        | Dev server host                         |
-| `dev.open`            | `false`                              | Open the browser after dev start        |
-| `build.outDir`        | `"dist"`                             | Output directory (relative, no `..`)    |
-| `build.minify`        | `true` in production, `false` in dev | Minify client output                    |
-| `build.sourcemap`     | `true`                               | Emit source maps                        |
-| `build.target`        | `"es2022"`                           | Client JS target (`es2022` or `esnext`) |
-| `routes.pagesDir`     | `"pages"`                            | Pages directory under `src/`            |
-| `routes.appFile`      | `"app.tsx"`                          | App layout module under `src/`          |
-| `routes.notFoundFile` | `"404.tsx"`                          | Custom 404 page file name               |
+| Option                     | Default                              | Description                                  |
+| -------------------------- | ------------------------------------ | -------------------------------------------- |
+| `app.name`                 | `"Jango Application"`                | Document title default                       |
+| `app.description`          | `""`                                 | Meta description                             |
+| `server.port`              | `3000`                               | Production port (`0` = ephemeral)            |
+| `server.host`              | `"localhost"`                        | Production host                              |
+| `dev.port`                 | `server.port`                        | Dev server port                              |
+| `dev.host`                 | `server.host`                        | Dev server host                              |
+| `dev.open`                 | `false`                              | Open the browser after dev start             |
+| `build.outDir`             | `"dist"`                             | Output directory (relative, no `..`)         |
+| `build.minify`             | `true` in production, `false` in dev | Minify client output                         |
+| `build.sourcemap`          | `true`                               | Emit source maps                             |
+| `build.target`             | `"es2022"`                           | Client JS target (`es2022` or `esnext`)      |
+| `routes.pagesDir`          | `"pages"`                            | Pages directory under `src/`                 |
+| `routes.appFile`           | `"app.tsx"`                          | App layout module under `src/`               |
+| `routes.notFoundFile`      | `"404.tsx"`                          | Custom 404 page file name                    |
+| `server.bodyLimit`         | `1048576`                            | Request body limit in bytes                  |
+| `server.streaming`         | `false`                              | Stream page HTML instead of buffering        |
+| `server.trustProxy`        | `false`                              | Honour `X-Forwarded-*` from a proxy          |
+| `data.staleTime`           | `30000`                              | Client loader cache lifetime (ms)            |
+| `security.csp`             | `false`                              | Emit a nonce-based CSP header                |
+| `security.allowNoOrigin`   | `false`                              | Allow state-changing requests without Origin |
+| `deploy.target`            | `null`                               | Default deployment adapter target            |
+| `deploy.projectName`       | `null`                               | Cloudflare worker/project name               |
+| `deploy.compatibilityDate` | `"2024-09-23"`                       | Cloudflare compatibility date                |
+
+Deployment options are covered in [deployment adapters](../deployment/adapters.md).
 
 ## Validation
 

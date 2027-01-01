@@ -20,13 +20,23 @@ directories, and never overwrites files. See [create](../getting-started/create.
 
 Starts the development server. See [the dev server](../concepts/dev-server.md).
 
-### `jango build [--outDir <dir>]`
+### `jango build [--outDir <dir>] [--target <platform>]`
 
-Production build into `dist/` (configurable): client chunks + CSS (hashed), the self-contained server bundle, copied public files, and both manifests.
+Production build into `dist/` (configurable): client chunks + CSS (hashed), the self-contained server bundle, the platform-neutral handler bundle, copied public files, and both manifests.
+
+With `--target` (or `deploy.target` in `jango.config.ts`), the matching deployment adapter also emits its artifacts. Targets: `node`, `static`, `vercel`, `netlify`, `cloudflare-workers`, `cloudflare-pages`. See [deployment adapters](../deployment/adapters.md).
+
+### `jango preview [--port] [--host]`
+
+Builds for production and serves the output locally on port 4173 (override with `--port`). Use it to check the production build, hashed assets and streaming before deploying.
+
+### `jango deploy [--target <platform>]`
+
+Builds and emits the deployment artifacts for a platform. The target comes from `--target`, then `deploy.target`, then CI environment variables (`VERCEL=1`, `NETLIFY=true`, `CF_PAGES=1`, `CLOUDFLARE_WORKERS=1`/`WORKERS_CI=1`). Prints the artifacts written and the next deploy command.
 
 ### `jango start [--port] [--host]`
 
-Runs `node dist/server/entry.js` with `JANGO_PORT`/`JANGO_HOST` applied. Errors clearly when no build exists. Forwards SIGINT/SIGTERM and mirrors the exit code.
+Runs `node dist/server/entry.js` with `JANGO_PORT`/`JANGO_HOST` applied. Errors clearly when no build exists. Forwards SIGINT/SIGTERM and mirrors the exit code; the production server stops accepting connections, lets in-flight requests finish and exits.
 
 ### `jango routes`
 
@@ -64,4 +74,8 @@ Version and help (command-specific help via `jango <command> --help`).
 | `JANGO_HOST` / `HOST` | Server host                                                         |
 | `JANGO_PKG_MANAGER`   | Force install package manager for `--install` (`pnpm`/`npm`/`yarn`) |
 | `JANGO_DEBUG=1`       | Print full error stacks from the CLI                                |
+| `VERCEL=1`            | `jango deploy` target detection (set by Vercel)                     |
+| `NETLIFY=true`        | `jango deploy` target detection (set by Netlify)                    |
+| `CF_PAGES=1`          | `jango deploy` target detection (set by Cloudflare Pages)           |
+| `WORKERS_CI=1`        | `jango deploy` target detection (set by Workers Builds)             |
 | `NO_COLOR`            | Disable terminal colors                                             |
