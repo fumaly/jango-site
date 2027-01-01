@@ -33,7 +33,8 @@ The target is resolved in this order:
 
 1. `--target <name>` on `jango build` or `jango deploy`.
 2. `deploy.target` in `jango.config.ts`.
-3. CI environment variables, used by `jango deploy`:
+3. CI environment variables. `jango build` detects Vercel (`VERCEL=1`); `jango deploy` detects every
+   platform:
 
 | Variable               | Target               |
 | ---------------------- | -------------------- |
@@ -43,8 +44,14 @@ The target is resolved in this order:
 | `CLOUDFLARE_WORKERS=1` | `cloudflare-workers` |
 | `WORKERS_CI=1`         | `cloudflare-workers` |
 
+Vercel is the only platform whose adapter runs during a plain `jango build`: Vercel executes the
+project's build command without flags and then reads `.vercel/output`, so the build has to emit it
+when `VERCEL=1` is set. The other adapters stay explicit because they write files their platform
+reads (`netlify.toml`, `wrangler.toml`).
+
 Without a target, `jango build` only writes `dist/` and `jango deploy` fails with a message that
-lists the valid targets.
+lists the valid targets. A `jango build` on Vercel with a different target prints a warning, because
+Vercel would serve `.vercel/output` only.
 
 ## Configuration
 

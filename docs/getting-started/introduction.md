@@ -19,7 +19,7 @@ Jango is not a wrapper around another framework. React, Vue, Svelte, Next.js, Nu
 
 ## Should you use it?
 
-v0.4.1 implements every subsystem listed above in this repository. Unit, integration and end-to-end tests cover them, including an example application that exercises SSR, hydration, nested routing, loaders, actions and forms.
+v0.4.2 implements every subsystem listed above in this repository. Unit, integration and end-to-end tests cover them, including an example application that exercises SSR, hydration, nested routing, loaders, actions and forms.
 
 ## Limitations
 

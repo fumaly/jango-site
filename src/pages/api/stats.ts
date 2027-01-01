@@ -5,8 +5,8 @@
 
 const FALLBACK = {
   githubStars: 0,
-  latestRelease: 'v0.4.1',
-  latestReleaseDate: '12/30/2026',
+  latestRelease: 'v0.4.2',
+  latestReleaseDate: '1/1/2027',
   monthlyDownloads: 'new',
   testsCount: 422,
   typescriptShare: 93,

@@ -1,9 +1,10 @@
 /**
  * Production integration tests.
  *
- * Builds the site, then exercises the real artifacts:
+ * Builds the site with `VERCEL=1` (the way Vercel runs it), then exercises the real
+ * artifacts:
  *   - `npm run start` (dist/server/entry.js) over HTTP
- *   - the generated Vercel function (`.vercel/output/functions/render.func`)
+ *   - the Vercel function emitted by `jango build` (`.vercel/output/functions/index.func`)
  *     mounted behind a plain Node HTTP server, the way Vercel invokes it.
  */
 import assert from 'node:assert/strict';
@@ -21,7 +22,7 @@ const execFileAsync = promisify(execFile);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const distDir = path.join(root, 'dist');
 const vercelOutput = path.join(root, '.vercel', 'output');
-const functionDir = path.join(vercelOutput, 'functions', 'render.func');
+const functionDir = path.join(vercelOutput, 'functions', 'index.func');
 
 let startProcess;
 let startBase;
@@ -93,7 +94,11 @@ before(async () => {
   await rm(path.join(root, '.vercel'), { recursive: true, force: true });
 
   try {
-    await execFileAsync('npm', ['run', 'build'], { cwd: root, maxBuffer: 20 * 1024 * 1024 });
+    await execFileAsync('npm', ['run', 'build'], {
+      cwd: root,
+      env: { ...process.env, VERCEL: '1' },
+      maxBuffer: 20 * 1024 * 1024,
+    });
   } catch (error) {
     throw new Error(`npm run build failed:\n${error.stdout ?? ''}\n${error.stderr ?? ''}`);
   }
@@ -143,44 +148,53 @@ test('build writes client chunks, a server entry and Vercel output', async () =>
   assert.ok(existsSync(path.join(vercelOutput, 'config.json')), 'Vercel config.json missing');
   assert.ok(existsSync(path.join(vercelOutput, 'static', 'manifest.json')), 'Vercel static output missing');
   assert.ok(existsSync(path.join(vercelOutput, 'static', homeChunk)), 'Vercel static chunks missing');
+  assert.ok(existsSync(path.join(vercelOutput, 'static', 'logo.svg')), 'Vercel static public files missing');
+  assert.ok(existsSync(path.join(vercelOutput, 'static', 'robots.txt')), 'Vercel static public files missing');
   assert.ok(existsSync(path.join(functionDir, 'index.mjs')), 'Vercel function entry missing');
-  assert.ok(existsSync(path.join(functionDir, 'handler.mjs')), 'Vercel function handler bundle missing');
+  assert.ok(existsSync(path.join(functionDir, '.vc-config.json')), 'Vercel function config missing');
 
-  const handlerEntry = await stat(path.join(distDir, 'server', 'handler.mjs'));
+  const handlerEntry = await stat(path.join(distDir, 'server', 'handler.js'));
   assert.ok(handlerEntry.size > 100_000, 'handler entry should contain the bundled app');
+
+  const functionEntry = await stat(path.join(functionDir, 'index.mjs'));
+  assert.ok(functionEntry.size > 100_000, 'function bundle should contain the app runtime');
 });
 
 test('Vercel output routes static files and the SSR function', async () => {
   const config = JSON.parse(await readFile(path.join(vercelOutput, 'config.json'), 'utf8'));
   assert.equal(config.version, 3);
   assert.ok(config.routes.some((route) => route.handle === 'filesystem'), 'filesystem handler missing');
-  assert.deepEqual(config.routes.at(-1), { src: '/(.*)', dest: '/render' });
+  assert.deepEqual(config.routes.at(-1), { src: '/(.*)', dest: '/index' });
 
-  const immutable = config.routes.filter((route) => route.headers?.['Cache-Control']?.includes('immutable'));
+  const immutable = config.routes.filter((route) => route.headers?.['cache-control']?.includes('immutable'));
   assert.ok(immutable.some((route) => route.src === '/chunks/(.*)'), 'chunk cache headers missing');
+  assert.ok(immutable.some((route) => route.src === '/assets/(.*)'), 'asset cache headers missing');
 
   const functionConfig = JSON.parse(await readFile(path.join(functionDir, '.vc-config.json'), 'utf8'));
   assert.equal(functionConfig.handler, 'index.mjs');
+  assert.equal(functionConfig.launcherType, 'Nodejs');
+  assert.equal(functionConfig.supportsResponseStreaming, true);
   assert.match(functionConfig.runtime, /^nodejs\d+\.x$/);
 
-  for (const file of [path.join(distDir, 'server', 'handler.mjs'), path.join(functionDir, 'handler.mjs')]) {
-    const source = await readFile(file, 'utf8');
-    assert.doesNotMatch(source, /production server ready/, `${file} must not start a listener`);
-    assert.match(source, /export \{ handler, nodeToWebRequest, sendWebResponse \}/);
-  }
+  const functionModule = await import(pathToFileURL(path.join(functionDir, 'index.mjs')).href);
+  assert.equal(typeof functionModule.default, 'function', 'function entry must default-export a request handler');
 });
 
-test('the generated handler entry renders pages and serves static files', async () => {
-  const { handler } = await import(pathToFileURL(path.join(distDir, 'server', 'handler.mjs')).href);
+test('the generated handler entry renders pages', async () => {
+  // Static files are served by the hosting layer (Vercel's filesystem phase, or the
+  // Node server below), so the platform-neutral handler only answers app routes.
+  const { handler } = await import(pathToFileURL(path.join(distDir, 'server', 'handler.js')).href);
 
   const page = await handler(new Request('http://localhost/'));
   assert.equal(page.status, 200);
   assert.match(page.headers.get('content-type') ?? '', /^text\/html/);
   assert.match(await page.text(), /no React and no Vite/);
 
-  const asset = await handler(new Request('http://localhost/logo.svg'));
-  assert.equal(asset.status, 200);
-  assert.match(asset.headers.get('content-type') ?? '', /image\/svg\+xml/);
+  const docs = await handler(new Request('http://localhost/docs/getting-started/installation'));
+  assert.equal(docs.status, 200);
+
+  const missing = await handler(new Request('http://localhost/definitely-not-a-route'));
+  assert.equal(missing.status, 404);
 });
 
 test('npm run start serves the SSR homepage', async () => {

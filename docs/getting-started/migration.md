@@ -141,6 +141,35 @@ v0.4.0 renames the framework to Jango. Runtime behavior does not change.
 
 There is no codemod. Searching the project for `@fumaly/exo`, `exo.config`, `exo_csrf`, `x-exo-` and `Exo` finds every occurrence.
 
+## Migration from v0.4.1 to v0.4.2
+
+v0.4.2 is additive. Existing v0.4.1 projects keep working without code changes.
+
+### Upgrade
+
+```bash
+npm install jango-web@0.4.2
+# or
+npx jango upgrade
+```
+
+### Vercel deployments
+
+`jango build` now emits `.vercel/output` by itself when `VERCEL=1` is set, so a Git-connected Vercel
+project deploys without configuration. Remove the workaround that v0.4.1 required:
+
+```json
+{
+  "buildCommand": "npx jango build --target vercel"
+}
+```
+
+Also remove `framework`, `outputDirectory` and `builds` from `vercel.json` if they point at `dist/`
+or `public/`; the Build Output API replaces all of them. `framework: null` is harmless.
+
+No other change is required: `--target vercel`, `deploy.target` and the other adapters behave the
+same.
+
 ## Migration from v0.4.0 to v0.4.1
 
 v0.4.1 is additive. Existing v0.4.0 projects keep working without code changes.
