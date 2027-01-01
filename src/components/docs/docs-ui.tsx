@@ -51,7 +51,7 @@ export function DocsSidebar({
           <div class="flex items-center justify-between gap-3">
             <span class="font-mono text-xs uppercase tracking-widest opacity-50">Guide</span>
             <span class="font-mono text-xs px-2 py-0.5 rounded-full border border-white/15 opacity-60">
-              v0.4.1
+              v0.4.2
             </span>
           </div>
         </div>

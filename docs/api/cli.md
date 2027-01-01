@@ -24,7 +24,7 @@ Starts the development server. See [the dev server](../concepts/dev-server.md).
 
 Production build into `dist/` (configurable): client chunks + CSS (hashed), the self-contained server bundle, the platform-neutral handler bundle, copied public files, and both manifests.
 
-With `--target` (or `deploy.target` in `jango.config.ts`), the matching deployment adapter also emits its artifacts. Targets: `node`, `static`, `vercel`, `netlify`, `cloudflare-workers`, `cloudflare-pages`. See [deployment adapters](../deployment/adapters.md).
+With `--target` (or `deploy.target` in `jango.config.ts`), the matching deployment adapter also emits its artifacts. Targets: `node`, `static`, `vercel`, `netlify`, `cloudflare-workers`, `cloudflare-pages`. When `VERCEL=1` is set, the Vercel adapter runs without a flag so Vercel's own build command produces `.vercel/output`. See [deployment adapters](../deployment/adapters.md).
 
 ### `jango preview [--port] [--host]`
 
@@ -74,7 +74,7 @@ Version and help (command-specific help via `jango <command> --help`).
 | `JANGO_HOST` / `HOST` | Server host                                                         |
 | `JANGO_PKG_MANAGER`   | Force install package manager for `--install` (`pnpm`/`npm`/`yarn`) |
 | `JANGO_DEBUG=1`       | Print full error stacks from the CLI                                |
-| `VERCEL=1`            | `jango deploy` target detection (set by Vercel)                     |
+| `VERCEL=1`            | `jango build`/`jango deploy` target detection (set by Vercel)       |
 | `NETLIFY=true`        | `jango deploy` target detection (set by Netlify)                    |
 | `CF_PAGES=1`          | `jango deploy` target detection (set by Cloudflare Pages)           |
 | `WORKERS_CI=1`        | `jango deploy` target detection (set by Workers Builds)             |

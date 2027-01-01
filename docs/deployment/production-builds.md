@@ -90,6 +90,9 @@ The build output above is complete on its own for a Node.js host. For other plat
 
 See [deployment adapters](./adapters.md) for the full comparison and platform guides.
 
+On Vercel, `jango build` adds `.vercel/output` without a flag: Vercel sets `VERCEL=1` and runs the
+project's build command, then reads that directory. See [Deploying to Vercel](./vercel.md).
+
 ## Platform notes
 
 - Bind `JANGO_HOST=0.0.0.0` behind a reverse proxy, and proxy `X-Forwarded-*` headers at your proxy
